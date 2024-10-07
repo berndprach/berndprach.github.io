@@ -1,5 +1,5 @@
 ---
-title: '1-Lipschitz Layer Compared'
+title: '1-Lipschitz Layers Compared'
 date: 2024-06-26
 permalink: /blog-posts/2024/06/1-LipschitzLayersCompared/
 tags:
