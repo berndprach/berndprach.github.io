@@ -8,4 +8,26 @@ tags:
   - Certified Robust Classification
 ---
 
-In a recent paper we aimed to ..
+## Introduction
+In machine learning we "teach" our models to perform tasks such as image classification by showing them many examples of the task. In supervised learning these examples usually consist of an input (e.g. an image) and the corresponding label. We usually show every example to the model many times, and also present every image equally often. This seams to be a reasonable approach when training for a few epochs only, however, it seems wasteful when training models for a long time: We will present examples that the model already classifies well to the model again and again. This seems inefficient, and to make things worse with standard loss functions the gradient coming from those examples will be close to $$0$$, so the model will not actually update its parameters anymore based on those examples, and just waste time and compute.
+
+It seems to be a more efficient approach to only show images to the model that are not yet classified correctly. This is essentially what "Hard Mining" does. Hard Mining was used e.g. for face recognition with triplet loss[^facenet], for selecting pairs of pictures of different people that the model cannot distinguish yet. However, it is not very common for supervised training of image classifiers. 
+
+[^facenet]: Schroff, F., Kalenichenko, D., & Philbin, J. (2015). [Facenet: A unified embedding for face recognition and clustering](https://www.cv-foundation.org/openaccess/content_cvpr_2015/app/1A_089.pdf).
+
+For a recent paper we aimed to robustly overfit the CIFAR-10 training set with 1-Lipschitz models (see e.g. [^Lipschitz]). Unfortunately, 1-Lipschitz models tend to require a lot of update steps and a lot of training epochs to perform well. So whilst it is possible to overfit the training set by looking at every image equally often, this seems to by a suboptimal usage of resources. Therefore in this blog post we aim to explore if we can reduce the amount of training updates (and therefore training time), by being smarter about how often we use every image for training our models.
+
+[^Lipschitz]: Prach, B., Brau, F., Buttazzo, G., & Lampert, C. H. (2024). [1-Lipschitz Layers Compared: Memory Speed and Certifiable Robustness](https://openaccess.thecvf.com/content/CVPR2024/papers/Prach_1-Lipschitz_Layers_Compared_Memory_Speed_and_Certifiable_Robustness_CVPR_2024_paper.pdf)
+
+## Approach
+We want to create an way of using hard examples more often during training than easy ones. Luckily, we already have some intuition of which examples are hard and which are easy during training time: For every example we do know the value of the loss function for this example whenever this example is used during training. We decided to always use the examples with the highest loss function in order to form the next minibatch. We can achieve this efficiently by using a priority queue in python in order to give the example with the highest loss. This should barely have any computation overhead during training time, yet allow us to mainly focus on the hard examples.
+
+Note that with the approach described above we do not consider the fact that the loss for all examples does change whenever we update the parameters. In order to limit the effect of this, we do increase the priority for examples we have not seen in a while, so that we regularly see all examples. However we will still consider harder examples more frequently than easy ones. In practice, we achieve this by setting the priority on an examples to $$\alpha t - loss(x, y)$$, for $$t$$ the epoch number and $$\alpha = \frac{1}{10}$$, and then always considering the examples with highest priority for the next training batch.
+
+## Results
+
+
+## Code
+
+
+## Discussion
