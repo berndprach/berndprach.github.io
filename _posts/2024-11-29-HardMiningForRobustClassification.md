@@ -27,6 +27,7 @@ With the approach described above we do not consider the fact that the loss for 
 ## Results
 We achieve what we intended to do: Using a priority queue, we manage to fully overfit the training data robustly in about $$25%$$ of the original epochs. See the plot below for our results.
 
+<img src="/images/blog-posts/priority_queue_results_train_cra255.png" alt="Radar plot of results" width="400"/>
 
 However, unfortunately the results on the training set do not transfer to the test set. There, using a priority queue does not improve things, it seems to decrease the performance instead. This was somewhat expected: When aiming for good test set performance, overfitting the training data is usually not the best strategy.
 
