@@ -7,6 +7,7 @@ tags:
   - 1-Lipschitz
   - Certified Robust Classification
 ---
+In this blog post we want to explore whether training mostly on the hardest examples allows us to fit robust networks on CIFAR-10 quicker.
 
 ## Introduction
 In machine learning we "teach" our models to perform tasks such as image classification by showing them many examples of the task. In supervised learning these examples usually consist of an input (e.g. an image) and the corresponding label. We usually show every example to the model many times, and also present every image equally often. This seams to be a reasonable approach when training for a few epochs only, however, it seems wasteful when training models for a long time: We will present examples that the model already classifies well to the model again and again. This seems inefficient, and to make things worse with standard loss functions the gradient coming from those examples will be close to $$0$$, so the model will not actually update its parameters anymore based on those examples, and just waste time and compute.
