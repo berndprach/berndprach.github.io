@@ -8,7 +8,6 @@ tags:
 ---
 
 <img src="/images/star_plot_line.png" alt="Radar plot of results" width="1200"/>
-
 In our recent CVPR paper, 
 [“1-Lipschitz Layers Compared: Memory, Speed and Certifiable Robustness”](https://berndprach.github.io/publication/1LipschitzLayersCompared)
 we compared different methods of creating 1-Lipschitz convolutions.
