@@ -1,6 +1,6 @@
 ---
 title: 'Hard Mining for Robust Classification'
-date: 2024-11-29
+date: 2024-12-13
 permalink: /blog-posts/2024/11/HardMiningForRobustClassification/
 tags:
   - Hard Mining
