@@ -23,4 +23,8 @@ Find me on
 
 
 # News:
+I defended my PhD Thesis on March 31, 2025.
+
+
 <img src="/images/defended.jpg" alt="Defended." width="200"/>
+
