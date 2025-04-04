@@ -20,3 +20,7 @@ Find me on
 [LinkedIn](https://www.linkedin.com/in/bernd-prach) and
 [YouTube](http://www.youtube.com/@berndprach).
 
+
+
+# News:
+<img src="/images/defended.jpg" alt="Defended." width="200"/>
