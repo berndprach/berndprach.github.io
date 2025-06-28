@@ -15,6 +15,7 @@ paperurl: 'https://arxiv.org/pdf/2311.16833'
 
 
 ## Links:
+- [Paper](https://openaccess.thecvf.com/content/CVPR2024/papers/Prach_1-Lipschitz_Layers_Compared_Memory_Speed_and_Certifiable_Robustness_CVPR_2024_paper.pdf)
 - [ArXiv](https://arxiv.org/abs/2311.16833)
 - [Video](https://www.youtube.com/watch?v=5l0kkrAMqDg)
 - [Poster](https://drive.google.com/file/d/1774juF7XtxgJTUi8g0a8B8sH8AuSvRj7/view?usp=sharing)
