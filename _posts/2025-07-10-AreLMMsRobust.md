@@ -66,9 +66,9 @@ considering that the LMM is probably not trained on many images with such a low 
 Below we show a few predictions by the model that consider wrong predictions:
 
 <p align="middle">
-  <img src="/images/blog-posts/LMMRobustness/ship_called_boat_5.png" alt="Ship classified as boat" width="100"/>
-  <img src="/images/blog-posts/LMMRobustness/frog_called_monkey_20.png" alt="Frog classified as monkey" width="100"/>
-  <img src="/images/blog-posts/LMMRobustness/deer_called_camel_65.png" alt="Deer classified as camel" width="100"/>
+  <img src="/images/blog-posts/LMMRobustness/mistakes/2.png" alt="Dog classified as cat" width="100"/>
+  <img src="/images/blog-posts/LMMRobustness/mistakes/5.png" alt="Ship classified as boat" width="100"/>
+  <img src="/images/blog-posts/LMMRobustness/mistakes/65.png" alt="Deer classified as camel" width="100"/>
 </p>
 
 # Are LLMs robust?
