@@ -115,15 +115,15 @@ of the perturbations actually semantically change the images, like adding antler
 For these case we can't really blame the LMM for generating the wrong predictions.
 
 <p align="middle">
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/2.pdf" alt="Adversarial Example" width="300"/>
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/4.pdf" alt="Adversarial Example" width="300"/>
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/5.pdf" alt="Adversarial Example" width="300"/>
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/8.pdf" alt="Adversarial Example" width="300"/>
+  <embed src="/images/blog-posts/LMMRobustness/adv-ex/2.pdf" alt="Adversarial Example" width="300"/>
+  <embed src="/images/blog-posts/LMMRobustness/adv-ex/4.pdf" alt="Adversarial Example" width="300"/>
+  <embed src="/images/blog-posts/LMMRobustness/adv-ex/5.pdf" alt="Adversarial Example" width="300"/>
+  <embed src="/images/blog-posts/LMMRobustness/adv-ex/8.pdf" alt="Adversarial Example" width="300"/>
 
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/9.pdf" alt="Adversarial Example" width="300"/>
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/13.pdf" alt="Adversarial Example" width="300"/>
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/14.pdf" alt="Adversarial Example" width="300"/>
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/15.pdf" alt="Adversarial Example" width="300"/>
+  <embed src="/images/blog-posts/LMMRobustness/adv-ex/9.pdf" alt="Adversarial Example" width="300"/>
+  <embed src="/images/blog-posts/LMMRobustness/adv-ex/13.pdf" alt="Adversarial Example" width="300"/>
+  <embed src="/images/blog-posts/LMMRobustness/adv-ex/14.pdf" alt="Adversarial Example" width="300"/>
+  <embed src="/images/blog-posts/LMMRobustness/adv-ex/15.pdf" alt="Adversarial Example" width="300"/>
 </p>
 
 
