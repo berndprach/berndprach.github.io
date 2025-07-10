@@ -88,7 +88,7 @@ we want adversarial examples for which the model very confidently predicts a wro
 that they are more likely to transfer to another model. We achieve this by doing a few 
 gradient ascent steps starting from the original adversarial examples found by the 
 *Fast Adaptive Boundary Attack*. For details on our full attack see our 
-[code](https://github.com/berndprach/) [^code]. For the SimpleConvNet, our attack causes an 
+[code](https://github.com/berndprach/LMM_Robustness) [^code]. For the SimpleConvNet, our attack causes an 
 accuracy below chance level already for perturbations with L2 norm $$\le 0.3$$.
 
 ## LMMs Robustness Results
@@ -149,4 +149,4 @@ across modalities, understanding their vulnerabilities is crucial for ensuring t
 [^phi4instruct]: Microsoft (2025). [Phi-4-mini technical report: Compact yet powerful multimodal language models via mixture-of-loras](https://arxiv.org/abs/2503.01743)
 [^FAB]: Matthias Hein and Francesco Croce (2019). [Minimally distorted Adversarial Examples with a Fast Adaptive Boundary Attack](https://arxiv.org/abs/1907.02044)
 [^torchattacks]: Hoki Kim (2015). [Torchattacks: A pytorch repository for adversarial attacks](https://arxiv.org/abs/2010.01950).
-[^code]: Bernd Prach (2025). [https://github.com/berndprach/](https://github.com/berndprach/)
+[^code]: Bernd Prach (2025). [https://github.com/berndprach/LMM_Robustness](https://github.com/berndprach/LMM_Robustness)
