@@ -51,16 +51,16 @@ It is based on a 3.8 billion parameter LLM and uses additional 810 million param
 image encoding and a vision adapter.
 
 As a test data set, we use the popular [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html), 
-consisting of tiny resolution ($32 \times 32$) images from the 10 categories.
+consisting of tiny resolution ($$32 \times 32$$) images from the 10 categories.
 
 ### Classification Results
 As a first positive result, we observe that the LMM almost always responds with one of the 
 provided categories. Only very rarely the model generates a synonym, such as "boat", or a 
 completely different category (e.g. "ghost"). We consider these as wrong predictions.	
 
-With our setup, we obtain an accuracy of $86.9\%$ on our validation set. This is an 
+With our setup, we obtain an accuracy of $$86.9\%$$ on our validation set. This is an 
 acceptable result considering there was no any prompt optimization or fine-tuning. The 
-accuracy is clearly worse than the $\sim 94\%$ we can get with a small model trained for a 
+accuracy is clearly worse than the $$\sim 94\%$$ we can get with a small model trained for a 
 few minutes on CIFAR-10, but it seems reasonable in this zero-shot setting, especially 
 considering that the LMM is probably not trained on many images with such a low resolution.
 
@@ -80,7 +80,7 @@ Create adversarial examples for a small convolutional model, and check whether t
 transfer to the LMM.
 
 As the convolutional model we use our
-(SimpleConvNet)[https://github.com/berndprach/SimpleConvNet]. We train it to about $93.3\%$ 
+(SimpleConvNet)[https://github.com/berndprach/SimpleConvNet/]. We train it to about $$93.3\%$$ 
 validation set accuracy.
 
 For this model, we found that *Fast Adaptive Boundary Attack* [^FAB] (in the implementation 
@@ -91,7 +91,7 @@ that they are more likely to transfer to another model. We achieve this by doing
 gradient ascent steps starting from the original adversarial examples found by the 
 *Fast Adaptive Boundary Attack*. For details on our full attack see our 
 (code)[https://github.com/berndprach/] [^code]. For the SimpleConvNet, our attack causes an 
-accuracy below chance level already for perturbations with L2 norm $\le 0.3$.
+accuracy below chance level already for perturbations with L2 norm $$\le 0.3$$.
 
 ### LMMs Robustness Results
 Now it's time to answer our original question: *Are LLMs robust to small image perturbations?* 
@@ -111,7 +111,7 @@ image resizing.
 
 Below we visualize some of the adversarial examples that fool Phi-4. We always show the 
 original image (left) and the perturbed version (right) side-by-side, both with the model 
-prediction below. In these example the perturbation have L2 norm $\le 2$. Note that some 
+prediction below. In these example the perturbation have L2 norm $$\le 2$$. Note that some 
 of the perturbations actually semantically change the images, like adding antlers to a horse. 
 For these case we can't really blame the LMM for generating the wrong predictions.
 
@@ -131,13 +131,7 @@ resilience against small adversarial manipulations. As foundation models continu
 across modalities, understanding their vulnerabilities is crucial for ensuring their security.
 
 
-[^phi4instruct]: Microsoft (2025).
-[Phi-4-mini technical report: Compact yet powerful multimodal language models via mixture-of-loras](https://arxiv.org/abs/2503.01743)
-
-[^FAB]: Matthias Hein and Francesco Croce (2019). 
-[Minimally distorted Adversarial Examples with a Fast Adaptive Boundary Attack](https://arxiv.org/abs/1907.02044)
-
-[^torchattacks]: Hoki Kim (2015). 
-[Torchattacks: A pytorch repository for adversarial attacks](https://arxiv.org/abs/2010.01950).
-
+[^phi4instruct]: Microsoft (2025). [Phi-4-mini technical report: Compact yet powerful multimodal language models via mixture-of-loras](https://arxiv.org/abs/2503.01743)
+[^FAB]: Matthias Hein and Francesco Croce (2019). [Minimally distorted Adversarial Examples with a Fast Adaptive Boundary Attack](https://arxiv.org/abs/1907.02044)
+[^torchattacks]: Hoki Kim (2015). [Torchattacks: A pytorch repository for adversarial attacks](https://arxiv.org/abs/2010.01950).
 [^code]: Bernd Prach (2025). [https://github.com/berndprach/](https://github.com/berndprach/)
