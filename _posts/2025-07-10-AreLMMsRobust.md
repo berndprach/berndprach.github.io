@@ -114,18 +114,26 @@ prediction below. In these example the perturbation have L2 norm $$\le 2$$. Note
 of the perturbations actually semantically change the images, like adding antlers to a horse. 
 For these case we can't really blame the LMM for generating the wrong predictions.
 
-<p align="middle">
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/2.png" alt="Adversarial Example" width="300"/>
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/4.png" alt="Adversarial Example" width="300"/>
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/5.png" alt="Adversarial Example" width="300"/>
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/8.png" alt="Adversarial Example" width="300"/>
-
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/9.png" alt="Adversarial Example" width="300"/>
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/13.png" alt="Adversarial Example" width="300"/>
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/14.png" alt="Adversarial Example" width="300"/>
-  <img src="/images/blog-posts/LMMRobustness/adv-ex/15.png" alt="Adversarial Example" width="300"/>
-</p>
-
+<details>
+  <summary>
+    <p align="middle">
+      <img src="/images/blog-posts/LMMRobustness/adv-ex/2.png" alt="Adversarial Example" width="300" hspace="20"/>
+      <img src="/images/blog-posts/LMMRobustness/adv-ex/4.png" alt="Adversarial Example" width="300" hspace="20"/>
+      <img src="/images/blog-posts/LMMRobustness/adv-ex/5.png" alt="Adversarial Example" width="300" hspace="20"/>
+      <img src="/images/blog-posts/LMMRobustness/adv-ex/8.png" alt="Adversarial Example" width="300" hspace="20"/>
+    </p>
+  </summary>
+    <p align="middle">
+      <img src="/images/blog-posts/LMMRobustness/adv-ex/9.png" alt="Adversarial Example" width="300" hspace="20"/>
+      <img src="/images/blog-posts/LMMRobustness/adv-ex/13.png" alt="Adversarial Example" width="300" hspace="20"/>
+      <img src="/images/blog-posts/LMMRobustness/adv-ex/14.png" alt="Adversarial Example" width="300" hspace="20"/>
+      <img src="/images/blog-posts/LMMRobustness/adv-ex/15.png" alt="Adversarial Example" width="300" hspace="20"/>
+      <img src="/images/blog-posts/LMMRobustness/adv-ex/19.png" alt="Adversarial Example" width="300" hspace="20"/>
+      <img src="/images/blog-posts/LMMRobustness/adv-ex/20.png" alt="Adversarial Example" width="300" hspace="20"/>
+      <img src="/images/blog-posts/LMMRobustness/adv-ex/22.png" alt="Adversarial Example" width="300" hspace="20"/>
+      <img src="/images/blog-posts/LMMRobustness/adv-ex/24.png" alt="Adversarial Example" width="300" hspace="20"/>
+    </p>
+</details>
 
 
 ## Conclusion
