@@ -8,7 +8,6 @@ tags:
   - Phi 4 
 ---
 
-## Introduction
 Huge foundation models allow us to solve many tasks without training a task-specific model. 
 For example, *Large Language Models* (**LLM**s) excel at predicting the next word in a text. 
 This allows us to use them for a variety of tasks, including code generation and automatic 
@@ -68,9 +67,9 @@ Below we show a few wrong predictions by the model that do not match any of the 
 categories:
 
 <p align="middle">
-  <img src="/images/blog-posts/LMMRobustness/ship_called_boat_5.png" alt="Ship classified as boat" width="300"/>
-  <img src="/images/blog-posts/LMMRobustness/frog_called_monkey_20.png" alt="Frog classified as monkey" width="300"/>
-  <img src="/images/blog-posts/LMMRobustness/deer_called_camel_65.png" alt="Deer classified as camel" width="300"/>
+  <img src="/images/blog-posts/LMMRobustness/ship_called_boat_5.png" alt="Ship classified as boat" width="100"/>
+  <img src="/images/blog-posts/LMMRobustness/frog_called_monkey_20.png" alt="Frog classified as monkey" width="100"/>
+  <img src="/images/blog-posts/LMMRobustness/deer_called_camel_65.png" alt="Deer classified as camel" width="100"/>
 </p>
 
 ## Are LLMs robust?
@@ -115,6 +114,17 @@ prediction below. In these example the perturbation have L2 norm $$\le 2$$. Note
 of the perturbations actually semantically change the images, like adding antlers to a horse. 
 For these case we can't really blame the LMM for generating the wrong predictions.
 
+<p align="middle">
+  <img src="/images/blog-posts/LMMRobustness/adv-ex/2.pdf" alt="Adversarial Example" width="300"/>
+  <img src="/images/blog-posts/LMMRobustness/adv-ex/4.pdf" alt="Adversarial Example" width="300"/>
+  <img src="/images/blog-posts/LMMRobustness/adv-ex/5.pdf" alt="Adversarial Example" width="300"/>
+  <img src="/images/blog-posts/LMMRobustness/adv-ex/8.pdf" alt="Adversarial Example" width="300"/>
+
+  <img src="/images/blog-posts/LMMRobustness/adv-ex/9.pdf" alt="Adversarial Example" width="300"/>
+  <img src="/images/blog-posts/LMMRobustness/adv-ex/13.pdf" alt="Adversarial Example" width="300"/>
+  <img src="/images/blog-posts/LMMRobustness/adv-ex/14.pdf" alt="Adversarial Example" width="300"/>
+  <img src="/images/blog-posts/LMMRobustness/adv-ex/15.pdf" alt="Adversarial Example" width="300"/>
+</p>
 
 
 
