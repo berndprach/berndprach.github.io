@@ -58,13 +58,12 @@ provided categories. Only very rarely the model generates a synonym, such as &#x
 completely different category (e.g. &#x275D;ghost&#x275E;). We consider these as wrong predictions.	
 
 With our setup, we obtain an accuracy of $$86.9\%$$ on our validation set. This is an 
-acceptable result considering there was no any prompt optimization or fine-tuning. The 
+acceptable result considering there was no prompt optimization or fine-tuning. The 
 accuracy is clearly worse than the $$\sim 94\%$$ we can get with a small model trained for a 
 few minutes on CIFAR-10, but it seems reasonable in this zero-shot setting, especially 
 considering that the LMM is probably not trained on many images with such a low resolution.
 
-Below we show a few wrong predictions by the model that do not match any of the 10 provided 
-categories:
+Below we show a few predictions by the model that consider wrong predictions:
 
 <p align="middle">
   <img src="/images/blog-posts/LMMRobustness/ship_called_boat_5.png" alt="Ship classified as boat" width="100"/>
@@ -115,23 +114,21 @@ of the perturbations actually semantically change the images, like adding antler
 For these case we can't really blame the LMM for generating the wrong predictions.
 
 <details>
-  <summary>
+    <summary><p align="middle">
+        <img src="/images/blog-posts/LMMRobustness/adv-ex/2.png" alt="Adversarial Example" width="300" hspace="20"/>
+        <img src="/images/blog-posts/LMMRobustness/adv-ex/4.png" alt="Adversarial Example" width="300" hspace="20"/>
+        <img src="/images/blog-posts/LMMRobustness/adv-ex/5.png" alt="Adversarial Example" width="300" hspace="20"/>
+        <img src="/images/blog-posts/LMMRobustness/adv-ex/8.png" alt="Adversarial Example" width="300" hspace="20"/>    
+    </p></summary>
     <p align="middle">
-      <img src="/images/blog-posts/LMMRobustness/adv-ex/2.png" alt="Adversarial Example" width="300" hspace="20"/>
-      <img src="/images/blog-posts/LMMRobustness/adv-ex/4.png" alt="Adversarial Example" width="300" hspace="20"/>
-      <img src="/images/blog-posts/LMMRobustness/adv-ex/5.png" alt="Adversarial Example" width="300" hspace="20"/>
-      <img src="/images/blog-posts/LMMRobustness/adv-ex/8.png" alt="Adversarial Example" width="300" hspace="20"/>
-    </p>
-  </summary>
-    <p align="middle">
-      <img src="/images/blog-posts/LMMRobustness/adv-ex/9.png" alt="Adversarial Example" width="300" hspace="20"/>
-      <img src="/images/blog-posts/LMMRobustness/adv-ex/13.png" alt="Adversarial Example" width="300" hspace="20"/>
-      <img src="/images/blog-posts/LMMRobustness/adv-ex/14.png" alt="Adversarial Example" width="300" hspace="20"/>
-      <img src="/images/blog-posts/LMMRobustness/adv-ex/15.png" alt="Adversarial Example" width="300" hspace="20"/>
-      <img src="/images/blog-posts/LMMRobustness/adv-ex/19.png" alt="Adversarial Example" width="300" hspace="20"/>
-      <img src="/images/blog-posts/LMMRobustness/adv-ex/20.png" alt="Adversarial Example" width="300" hspace="20"/>
-      <img src="/images/blog-posts/LMMRobustness/adv-ex/22.png" alt="Adversarial Example" width="300" hspace="20"/>
-      <img src="/images/blog-posts/LMMRobustness/adv-ex/24.png" alt="Adversarial Example" width="300" hspace="20"/>
+        <img src="/images/blog-posts/LMMRobustness/adv-ex/9.png" alt="Adversarial Example" width="300" hspace="20"/>
+        <img src="/images/blog-posts/LMMRobustness/adv-ex/13.png" alt="Adversarial Example" width="300" hspace="20"/>
+        <img src="/images/blog-posts/LMMRobustness/adv-ex/14.png" alt="Adversarial Example" width="300" hspace="20"/>
+        <img src="/images/blog-posts/LMMRobustness/adv-ex/20.png" alt="Adversarial Example" width="300" hspace="20"/>
+        <img src="/images/blog-posts/LMMRobustness/adv-ex/22.png" alt="Adversarial Example" width="300" hspace="20"/>
+        <img src="/images/blog-posts/LMMRobustness/adv-ex/24.png" alt="Adversarial Example" width="300" hspace="20"/>
+        <img src="/images/blog-posts/LMMRobustness/adv-ex/25.png" alt="Adversarial Example" width="300" hspace="20"/>
+        <img src="/images/blog-posts/LMMRobustness/adv-ex/28.png" alt="Adversarial Example" width="300" hspace="20"/>    
     </p>
 </details>
 
