@@ -68,9 +68,9 @@ Below we show a few wrong predictions by the model that do not match any of the 
 categories:
 
 <p align="middle">
-  <img src="/_posts/2025-07-10-AreLMMsRobust-Data/ship_called_boat_5.png" alt="Ship classified as boat" width="300"/>
-  <img src="/_posts/2025-07-10-AreLMMsRobust-Data/frog_called_monkey_20.png" alt="Frog classified as monkey" width="300"/>
-  <img src="/_posts/2025-07-10-AreLMMsRobust-Data/deer_called_camel_65.png" alt="Deer classified as camel" width="300"/>
+  <img src="/images/blog-posts/LMMRobustness/ship_called_boat_5.png" alt="Ship classified as boat" width="300"/>
+  <img src="/images/blog-posts/LMMRobustness/frog_called_monkey_20.png" alt="Frog classified as monkey" width="300"/>
+  <img src="/images/blog-posts/LMMRobustness/deer_called_camel_65.png" alt="Deer classified as camel" width="300"/>
 </p>
 
 ## Are LLMs robust?
@@ -80,7 +80,7 @@ Create adversarial examples for a small convolutional model, and check whether t
 transfer to the LMM.
 
 As the convolutional model we use our
-(SimpleConvNet)[https://github.com/berndprach/SimpleConvNet/]. We train it to about $$93.3\%$$ 
+[SimpleConvNet](https://github.com/berndprach/SimpleConvNet/). We train it to about $$93.3\%$$ 
 validation set accuracy.
 
 For this model, we found that *Fast Adaptive Boundary Attack* [^FAB] (in the implementation 
@@ -90,7 +90,7 @@ we want adversarial examples for which the model very confidently predicts a wro
 that they are more likely to transfer to another model. We achieve this by doing a few 
 gradient ascent steps starting from the original adversarial examples found by the 
 *Fast Adaptive Boundary Attack*. For details on our full attack see our 
-(code)[https://github.com/berndprach/] [^code]. For the SimpleConvNet, our attack causes an 
+[code](https://github.com/berndprach/) [^code]. For the SimpleConvNet, our attack causes an 
 accuracy below chance level already for perturbations with L2 norm $$\le 0.3$$.
 
 ### LMMs Robustness Results
@@ -99,7 +99,7 @@ The answer turns out to be **no**. Even attacks constructed for a very different
 fool Phi-4, as quantified in the following plot:
 
 <p align="middle">
-  <img src="/_posts/2025-07-10-AreLMMsRobust-Data/lmm_robustness.png" alt="LMM Robustness" width="500"/>
+  <img src="/images/blog-posts/LMMRobustness/lmm_robustness.png" alt="LMM Robustness" width="500"/>
 </p>
 
 Note that we do seem to require larger perturbations in order to fool the LMM compared to 
