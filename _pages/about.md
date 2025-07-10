@@ -1,13 +1,13 @@
 ---
 permalink: /
-title: "About"
+title: "Hello!"
 author_profile: true
 redirect_from: 
   - /about/
   - /about.html
 ---
 
-Hello! I am a PhD Student 
+I am a PhD Student 
 at the [Institute of Science and Technology Austria](https://www.ist.ac.at/home) (ISTA),
 supervised by [Christoph Lampert](https://cvml.ista.ac.at/).
 
