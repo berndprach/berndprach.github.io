@@ -19,12 +19,13 @@ to solve computer vision tasks without the need for additional training data. Fo
 can use LMMs to classify images (as also demonstrated below). 
 
 We are curious whether LMMs do this in a robust way: ideally, small perturbations of an input 
-image should not change the predictions of LMMs. In this blog post we explore whether this is 
-the case.
+image should not change the predictions of LMMs. In this blog post (and accompanying 
+[code](https://github.com/berndprach/LMM_Robustness))
+we explore whether this is the case.
 
 # Image classification with LMMs
 LLMs allow providing both text and images to a model. This makes it very easy to solve many 
-computer vision tasks with the model: We can simply describe the task in natural language, 
+computer vision tasks using the model: We can simply describe the task in natural language, 
 and provide this description to the model along with an image. Then we ask the model to provide 
 an output, again using natural language.
 
@@ -49,7 +50,7 @@ We test the model *Phi-4-multimodal-instruct* [^phi4instruct], provided at
 It is based on a 3.8 billion parameter LLM and uses additional 810 million parameters for the 
 image encoding and a vision adapter.
 
-As a test data set, we use the popular [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html), 
+We evaluate the model on the [CIFAR-10 dataset](https://www.cs.toronto.edu/~kriz/cifar.html), 
 consisting of tiny resolution ($$32 \times 32$$) images from the 10 categories.
 
 ## Classification Results
@@ -57,13 +58,14 @@ As a first positive result, we observe that the LMM almost always responds with 
 provided categories. Only very rarely the model generates a synonym, such as &#x275D;boat&#x275E;, or a 
 completely different category (e.g. &#x275D;ghost&#x275E;). We consider these as wrong predictions.	
 
-With our setup, we obtain an accuracy of $$86.9\%$$ on our validation set. This is an 
+In our setup, Phi-4-multimodal generates correct predictions on $$86.9\%$$ of our validation examples.
+This is an 
 acceptable result considering there was no prompt optimization or fine-tuning. The 
 accuracy is clearly worse than the $$\sim 94\%$$ we can get with a small model trained for a 
 few minutes on CIFAR-10, but it seems reasonable in this zero-shot setting, especially 
 considering that the LMM is probably not trained on many images with such a low resolution.
 
-Below we show a few predictions by the model that consider wrong predictions:
+Below we show a few predictions by the model that we consider wrong predictions:
 
 <p align="middle">
   <img src="/images/blog-posts/LMMRobustness/lmm_mistakes/2.png" alt="Dog classified as cat" width="100"/>
@@ -72,16 +74,15 @@ Below we show a few predictions by the model that consider wrong predictions:
 </p>
 
 # Are LLMs robust?
-In order to test the robustness of Phi-4, we could directly try to create adversarial 
-perturbations that fool the model. We decided to do a computationally cheaper approach: 
-Create adversarial examples for a small convolutional model, and check whether those 
+In order to test the robustness of Phi-4-multimodal, we could directly try to create adversarial 
+perturbations that fool the model. For this blog post, I decided to do a computationally cheaper approach: 
+Create adversarial examples for a small convolutional model, and evaluate whether those 
 transfer to the LMM.
 
 As the convolutional model we use our
-[SimpleConvNet](https://github.com/berndprach/SimpleConvNet/). We train it to about $$93.3\%$$ 
-validation set accuracy.
-
-For this model, we found that *Fast Adaptive Boundary Attack* [^FAB] (in the implementation 
+[SimpleConvNet](https://github.com/berndprach/SimpleConvNet/), trained to about $$93.3\%$$ 
+validation set accuracy in a few minutes.
+For this model, the *Fast Adaptive Boundary Attack* [^FAB] (in the implementation 
 from [^torchattacks]) very successfully generates adversarial examples. The attack aims to 
 find adversarial perturbations with minimal L2-norm. However, instead of minimizing the norm, 
 we want adversarial examples for which the model very confidently predicts a wrong class, so 
@@ -94,7 +95,7 @@ accuracy below chance level already for perturbations with L2 norm $$\le 0.3$$.
 ## LMMs Robustness Results
 Now it's time to answer our original question: *Are LLMs robust to small image perturbations?* 
 The answer turns out to be **no**. Even attacks constructed for a very different model can 
-fool Phi-4, as quantified in the following plot:
+fool Phi-4-multimodal, as quantified in the following plot:
 
 <p align="middle">
   <img src="/images/blog-posts/LMMRobustness/lmm_robustness.png" alt="LMM Robustness" width="500"/>
@@ -107,11 +108,11 @@ harder to find. Also, it is remarkable that the adversarial examples transfer to
 all, as this requires them to &#x275D;survive&#x275E; image transformation such as conversion to `int8` and 
 image resizing.
 
-Below we visualize some of the adversarial examples that fool Phi-4. We always show the 
+Below we visualize some of the adversarial examples that fool Phi-4-multimodal. We always show the 
 original image (left) and the perturbed version (right) side-by-side, both with the model 
 prediction below. In these example the perturbation have L2 norm $$\le 2$$. Note that some 
-of the perturbations actually semantically change the images, like adding antlers to a horse. 
-For these case we can't really blame the LMM for generating the wrong predictions.
+of the perturbations actually semantically change the images. For these case we can't really 
+blame the LMM for generating the wrong predictions.
 
 <details>
     <summary><p align="middle">
@@ -134,7 +135,8 @@ For these case we can't really blame the LMM for generating the wrong prediction
 
 
 # Conclusion
-Classifying low-resolution images using a Large Multimodal Model is definitely excessive &mdash;
+Classifying low-resolution images using a Large Multimodal Model is
+a bit like cracking a nut with a sledgehammer &mdash;
 but even this simple task reveals meaningful limitations. Our experiments show that LMMs are 
 vulnerable to small input perturbations, suggesting that their apparent versatility doesn't 
 guarantee robustness. Notably, adversarial examples generated for a small ConvNet not only 
