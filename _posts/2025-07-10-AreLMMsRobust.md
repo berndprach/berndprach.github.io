@@ -38,11 +38,11 @@ addition to the image:
 
 ```
 <|user|> This image shows either a plane, car, bird, 
-cat, deer, dog, frog, horse, ship or truck.<|image\_1|> 
+cat, deer, dog, frog, horse, ship or truck.<|image_1|> 
 Which one is it? <|end|><|assistant|>It shows a
 ```
 
-Here, `<|user|>`, `<|end|>` and `<|assistant|>` are special formatting tokens and `<|image\_1|>` 
+Here, `<|user|>`, `<|end|>` and `<|assistant|>` are special formatting tokens and `<|image_1|>` 
 is a placeholder for the image encoding.
 
 With this prompt, we use the LMM to produce a single additional word. We then directly consider 
@@ -54,7 +54,7 @@ It is based on a 3.8 billion parameter LLM and uses additional 810 million param
 image encoding and a vision adapter.
 
 We evaluate the model on the [CIFAR-10 dataset](https://www.cs.toronto.edu/~kriz/cifar.html), 
-consisting of tiny resolution ($$32 \times 32$$) images from the 10 categories.
+consisting of tiny resolution ($$32 \times 32$$) images from 10 categories.
 
 ## Classification Results
 As a first positive result, we observe that the LMM almost always responds with one of the 
@@ -113,7 +113,7 @@ image resizing.
 
 Below we visualize some of the adversarial examples that fool Phi-4-multimodal. We always show the 
 original image (left) and the perturbed version (right) side-by-side, both with the model 
-prediction below. In these example the perturbation have L2 norm $$\le 2$$. Note that some 
+prediction below. In these examples the perturbations have L2 norm $$\le 2$$. Note that some 
 of the perturbations actually semantically change the images. For these case we can't really 
 blame the LMM for generating the wrong predictions.
 
