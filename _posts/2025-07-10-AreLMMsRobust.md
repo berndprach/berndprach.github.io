@@ -2,6 +2,7 @@
 title: 'Are LMMs Robust to Small Image Perturbations?'
 date: 2025-07-10
 permalink: /blog-posts/2025/07/AreLMMsRobust/
+excerpt: 'In this blog post we aim to explore whether small image perturbation can fool large multimodal models.'
 tags:
   - LLM
   - Adversarial Robustness
