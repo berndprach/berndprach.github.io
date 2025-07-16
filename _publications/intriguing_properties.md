@@ -37,9 +37,8 @@ but we have made limited progress. We believe that knowing whether the task can
 be solved with the available data is crucial for further progress in the field.
 
 
-
 ## 🔗 Links:
-- [Paper](https://openaccess.thecvf.com/content/CVPR2025W/CV2/papers/Prach_Intriguing_Properties_of_Robust_Classification_CVPRW_2025_paper.pdf)
-- [Code](https://github.com/berndprach/IntriguingProperties)
+- [📜 Paper](https://openaccess.thecvf.com/content/CVPR2025W/CV2/papers/Prach_Intriguing_Properties_of_Robust_Classification_CVPRW_2025_paper.pdf)
+- [💾 Code](https://github.com/berndprach/IntriguingProperties)
 
 
