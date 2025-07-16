@@ -28,17 +28,17 @@ using additional data.
 enforcing robustness can require a huge amount of additional training data.
 - **Empirical Results**: On CIFAR-10, doubling the amount of consistently increases 
 the performance by about **7%**. 
-- **Non-robust Features**: We find tiny-magnitude features that are sufficient for 
+- **Non-robust Features**: We find tiny-magnitude directions that are sufficient for 
 training very accurate models, whilst being useless for robust classification. 
 
 ## 🤔 Why It Matters
 Plenty of research has been done on improving the performance of robust classifiers,
 but we have made limited progress. We believe that knowing whether the task can
-be solved with the available data is crucial for further progress in the field.
+be solved with the available data is crucial for directing future research efforts.
 
 
 ## 🔗 Links:
-- [📜 Paper](https://openaccess.thecvf.com/content/CVPR2025W/CV2/papers/Prach_Intriguing_Properties_of_Robust_Classification_CVPRW_2025_paper.pdf)
-- [💾 Code](https://github.com/berndprach/IntriguingProperties)
+- 📜 [Paper](https://openaccess.thecvf.com/content/CVPR2025W/CV2/papers/Prach_Intriguing_Properties_of_Robust_Classification_CVPRW_2025_paper.pdf)
+- 💾 [Code](https://github.com/berndprach/IntriguingProperties)
 
 
