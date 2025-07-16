@@ -58,8 +58,8 @@ consisting of tiny resolution ($$32 \times 32$$) images from 10 categories.
 
 ## Classification Results
 As a first positive result, we observe that the LMM almost always responds with one of the 
-provided categories. Only very rarely the model generates a synonym, such as &#x275D;boat&#x275E;, or a 
-completely different category (e.g. &#x275D;ghost&#x275E;). We consider these as wrong predictions.	
+provided categories. Only very rarely the model generates a synonym, such as &ldquo;boat&rdquo;, or a 
+completely different category (e.g. &ldquo;ghost&rdquo;). We consider these as wrong predictions.	
 
 In our setup, Phi-4-multimodal generates correct predictions on $$86.9\%$$ of our validation examples.
 This is an 
@@ -108,7 +108,7 @@ Note that we do seem to require larger perturbations in order to fool the LMM co
 the ConvNet. However, the plot above shows only an upper bound to the adversarial robustness. 
 There probably exist much smaller perturbations that fool the model, they might just be a bit 
 harder to find. Also, it is remarkable that the adversarial examples transfer to the LMM at 
-all, as this requires them to &#x275D;survive&#x275E; image transformation such as conversion to `int8` and 
+all, as this requires them to &ldquo;survive&rdquo; image transformation such as conversion to `int8` and 
 image resizing.
 
 Below we visualize some of the adversarial examples that fool Phi-4-multimodal. We always show the 
