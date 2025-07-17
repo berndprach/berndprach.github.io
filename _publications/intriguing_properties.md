@@ -16,12 +16,11 @@ towards generating robust machine learning models. Therefore, in this paper we
 explore the question, *&ldquo;Are current computer vision datasets are large enough 
 to allow training robust image classifiers?&rdquo;*
 
-
 ## 🔍 What's the Issue?
 Most computer vision models can be fooled by tiny perturbations of the input images. 
-Robust models solve this issue, however, their performance is often far below that 
-of non-robust models. Recent work shows that this performance gap can be closed by
-using additional data.
+Robust models solve this issue, however, their performance is far below what
+we might expect. Recent work shows that the robust accuracy of models can be
+increased by using additional data.
 
 ## 📊 What We Found
 - **Theoretical Insights**: We first show that, in certain settings, 
