@@ -26,7 +26,7 @@ increased by using additional data.
 - **Theoretical Insights**: We first show that, in certain settings, 
 enforcing robustness can require a huge amount of additional training data.
 - **Empirical Results**: On CIFAR-10, doubling the amount of consistently increases 
-the performance by about **7%**. 
+the performance by about **5%**. 
 - **Non-robust Features**: We find tiny-magnitude directions that are sufficient for 
 training very accurate models, whilst being useless for robust classification. 
 
