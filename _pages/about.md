@@ -7,11 +7,10 @@ redirect_from:
   - /about.html
 ---
 
-I am a PhD Student 
-at the [Institute of Science and Technology Austria](https://www.ist.ac.at/home) (ISTA),
+I am a PhD graduate from the [Institute of Science and Technology Austria](https://www.ist.ac.at/home) (ISTA),
 supervised by [Christoph Lampert](https://cvml.ista.ac.at/).
 
-I am interested in interpretability and robustness in Computer Vision.
+I am interested in Robust Computer Vision, Software Engineering and Trustworthy AI.
 I'm currently working on certifiably robust models, and try to improve various aspects of 1-Lipschitz networks.
 
 Looking for industry opportunities in machine learning, software development or research starting around September 2025.

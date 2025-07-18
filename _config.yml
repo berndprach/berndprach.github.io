@@ -24,7 +24,6 @@ author:
   avatar           : "profile.jpg"
   name             : "Bernd Prach"
   pronouns         : # example: "she/her"  
-  # bio              : "I am a 5th year PhD Student interested in Interpretability and Robustness in Computer Vision."
   bio              : "Recent PhD graduate in Machine Learning, interested in Robust Computer Vision, Software Engineering and Trustworthy AI." 
   location         : "Vienna, Austria"
   employer         : "ISTA"
