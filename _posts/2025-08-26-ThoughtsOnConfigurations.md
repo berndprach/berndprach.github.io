@@ -73,7 +73,7 @@ def create_parser(cls) -> argparse.ArgumentParser:
 ```
 
 Now we can parse our command line inputs. Goal achieved. 🎉
-However, with this parser.parse_args() gives us an argparse.Namespace object,
+However, `parser.parse_args()` gives us an `argparse.Namespace` object,
 but we want and instance of the Configuration class.
 In order to get that we define the function below.
 ```
@@ -82,18 +82,22 @@ def from_command_line(cls):
     args = parser.parse_args()
     return cls(**vars(args))
 ```
+In our [code](https://github.com/berndprach/elegant_python_configurations) we also define
+a similar class method `from_command_line` for our configuration. 
+The class method has the advantage that PyCharm infers the correct type.
 
 
-# Usage:
-With this we accomplished our goal. In a few lines of code, we used the power of dataclasses and argparse
+# How to use the Configuration:
+The code above accomplishes our goal. In a few lines of code, we used the power of dataclasses and argparse
 to create an elegant way of defining and changing the hyperparameters for our scripts.
 
 We can obtain an instance of the configuration class easily either using command line arguments,
 or by explicitly instantiating it using the class constructor.
 This also makes it very convenient to use it in unit tests.
 ```
-config1 = parsing.from_command_line(Configuration)
+config1 = Configuration.from_command_line()
 config2 = Configuration(learning_rate = 3e-4)
+config3 = parsing.from_command_line(Configuration)
 ```
 
 Furthermore, we can also use our class for type hinting:
