@@ -13,9 +13,9 @@ tags:
 
 # Elegant Configurations in Python
 
-I always struggled how to manage all the hyperparameters in machine learning projects.
-Over the years, I have tried many different options including yaml files, python dictionaries, 
-dataclasses, argparse. Somehow they all fell short in one way or another.
+I've always struggled how to manage all the hyperparameters in machine learning projects.
+Over the years, I have tried many different options including YAML files, Python dictionaries, 
+dataclasses, argparse. Each approach fell short in one way or another.
 
 Maybe I'm a bit picky, but when it comes to hyperparameters I want
 - A single, centralized place to define them
@@ -24,7 +24,7 @@ Maybe I'm a bit picky, but when it comes to hyperparameters I want
 
 Of course there are massive hard-to-understand codebases out there that attempt to solve this problem.
 But I’m not looking for complexity, I want something small, elegant, and easy to understand.
-Our goal for this blog post is to create this code. 
+Our goal for this blog post is to build exactly that. 
 
 (Spoiler: [here](https://github.com/berndprach/elegant_python_configurations) it is.)
 
@@ -41,15 +41,15 @@ class Configuration:
     use_test_set: bool = False
     ...
 ```
-Using this class allows our IDE to generate auto-completion, we can also use the class for type-hinting,
-and furthermore it prevents us from typos in our code (either for assigning or when using the values).
+Using this class allows our IDE to generate auto-completion and warn us about typos in our code. 
+We can also use the class for type-hinting.
 
 
 # Adding Command Line Parsing
-In python, argparse is the standard module for parsing command line arguments.
-In order to keep or code simple, we don't want to reinvent the wheel, so we will use this package.
-Again, there is nothing most coders hate more than duplication, so we will try to avoid this.
-That means we need to generate our parser using information from the dataclass defined above.
+In Python, argparse is the standard module for parsing command line arguments.
+To keep our code simple, we don't want to reinvent the wheel, so we will use this package.
+There is nothing most coders hate more than duplication, so we will try to avoid it.
+So we'll generate our parser using the metadata provided by the dataclass.
 
 Luckily, the dataclass itself provides the required information such as the field types.
 Using this, we can define our parser in the following way:
@@ -74,7 +74,7 @@ def create_parser(cls) -> argparse.ArgumentParser:
 
 Now we can parse our command line inputs. Goal achieved. 🎉
 However, `parser.parse_args()` gives us an `argparse.Namespace` object,
-but we want and instance of the Configuration class.
+but we want an instance of the Configuration class.
 In order to get that we define the function below.
 ```
 def from_command_line(cls):
@@ -93,7 +93,7 @@ to create an elegant way of defining and changing the hyperparameters for our sc
 
 We can obtain an instance of the configuration class easily either using command line arguments,
 or by explicitly instantiating it using the class constructor.
-This also makes it very convenient to use it in unit tests.
+This also makes it convenient to use in unit tests.
 ```
 config1 = Configuration.from_command_line()
 config2 = Configuration(learning_rate = 3e-4)
@@ -108,9 +108,10 @@ def train(c: Configuration):
 
 
 # Extra 1: Short flags.
-Another thing most programmers hate is typing (on a keyboard). We can free ourselves from a bit of typing
+Another thing most programmers dread is redundant typing (the kind that is done on a keyboard). 
+We can free ourselves from a bit of typing
 by creating short flags for the arguments. One way is as follows: 
-We first define a decorator, that allows us to define and safe some short flags for our Configuration class.
+We first define a decorator, that allows us to define and save some short flags for our Configuration class.
 We also slightly adapt the `create_parser` function to include those short flags.
 ```
 def with_short_flags(**kwargs):
@@ -158,16 +159,16 @@ class Configuration:
 
 This full version is of course also available [on Github](https://github.com/berndprach/elegant_python_configurations).
 
-# Conclusion & Lesson learned
+# Conclusion & Lesson Learned
 I struggled for some time to create a simple, elegant way of defining hyperparameters that allows autocompletion
 and setting from the command line.
 I think the solution described above is finally something I am happy with - at least for now. 
-For small project with only a few hyperparameters it seems to me to strike a good balance between simplicity and power.
+For small projects with only a few hyperparameters it seems to me to strike a good balance between simplicity and power.
 
-For this solution, we used what python already provides: 
+For this solution, we used what Python already provides: 
 Dataclasses offer readable definitions and autocomplete.
-The argparse module already provides us with argument parsing, and raises useful errors.
-Our job then was just to connect these two established components.
+The argparse module already provides us with argument parsing, including conveniences such as helpful error messages.
+Our job was just to connect these two established components.
 This approach worked out much better than many of my previous attempts, where I tried to do everything from scratch,
 reinventing the wheel multiple times.
 
