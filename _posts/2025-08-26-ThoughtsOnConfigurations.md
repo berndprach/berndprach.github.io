@@ -160,8 +160,9 @@ class Configuration:
 This full version is of course also available [on Github](https://github.com/berndprach/elegant_python_configurations).
 
 # Conclusion & Lesson Learned
-I struggled for some time to create a simple, elegant way of defining hyperparameters that allows autocompletion
-and setting from the command line.
+I struggled for some time to create a simple, elegant way 
+of defining hyperparameters that allows autocompletion
+and setting values the command line.
 I think the solution described above is finally something I am happy with - at least for now. 
 For small projects with only a few hyperparameters it seems to me to strike a good balance between simplicity and power.
 (For large project, however, it is probably still better to use and existing framework such as
@@ -169,10 +170,16 @@ For small projects with only a few hyperparameters it seems to me to strike a go
 
 For our solution, we used what Python already provides: 
 Dataclasses offer readable definitions and autocomplete.
-The argparse module already provides us with argument parsing, including conveniences such as helpful error messages.
+The argparse module already provides us with argument parsing, 
+including conveniences such as helpful error messages.
 Our job was just to connect these two established components.
-This approach worked out much better than many of my previous attempts, where I tried to do everything from scratch,
+This approach worked out much better than many of my previous attempts, 
+where I tried to do everything from scratch,
 reinventing the wheel multiple times.
 
+Finally, if needed we could also extend our solution with a few adaptations 
+to work for nested configurations or load YAML files
+
 I am happy to hear your thoughts!
+
 
