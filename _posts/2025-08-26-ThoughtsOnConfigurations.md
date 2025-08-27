@@ -13,7 +13,7 @@ tags:
 
 # Elegant Configurations in Python
 
-I've always struggled how to manage all the hyperparameters in machine learning projects.
+I've always struggled to manage all the hyperparameters in machine learning projects.
 Over the years, I have tried many different options including YAML files, Python dictionaries, 
 dataclasses, argparse. Each approach fell short in one way or another.
 
