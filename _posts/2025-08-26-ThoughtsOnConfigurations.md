@@ -164,8 +164,10 @@ I struggled for some time to create a simple, elegant way of defining hyperparam
 and setting from the command line.
 I think the solution described above is finally something I am happy with - at least for now. 
 For small projects with only a few hyperparameters it seems to me to strike a good balance between simplicity and power.
+(For large project, however, it is probably still better to use and existing framework such as
+[Hydra](https://github.com/facebookresearch/hydra).)
 
-For this solution, we used what Python already provides: 
+For our solution, we used what Python already provides: 
 Dataclasses offer readable definitions and autocomplete.
 The argparse module already provides us with argument parsing, including conveniences such as helpful error messages.
 Our job was just to connect these two established components.
