@@ -178,7 +178,12 @@ where I tried to do everything from scratch,
 reinventing the wheel multiple times.
 
 Finally, if needed we could also easily extend our solution with a few adaptations 
-to work for nested configurations or load YAML files
+to work for nested configurations or load YAML files.
+Also, have a look at
+[some](https://github.com/Felix-neko/argparse_dataclasses/)
+[of](https://github.com/roee30/datargs)
+[the](https://github.com/lebrice/SimpleParsing/)
+[alternatives](https://github.com/facebookresearch/hydra).
 
 I am happy to hear your thoughts!
 
