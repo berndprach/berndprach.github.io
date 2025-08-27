@@ -177,7 +177,7 @@ This approach worked out much better than many of my previous attempts,
 where I tried to do everything from scratch,
 reinventing the wheel multiple times.
 
-Finally, if needed we could also extend our solution with a few adaptations 
+Finally, if needed we could also easily extend our solution with a few adaptations 
 to work for nested configurations or load YAML files
 
 I am happy to hear your thoughts!
