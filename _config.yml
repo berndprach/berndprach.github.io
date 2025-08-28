@@ -26,9 +26,9 @@ author:
   pronouns         : # example: "she/her"  
   bio              : "Recent PhD graduate in Machine Learning, interested in Robust Computer Vision, Software Engineering and Trustworthy AI." 
   location         : "Vienna, Austria"
-  employer         : "ISTA"
+  employer         : # "ISTA"
   uri              : # "https://ista.ac.at/en/home/"
-  email            : "bprach@ist.ac.at" 
+  email            : # "bprach@ist.ac.at" 
 
   # Academic websites
   arxiv            : # URL - Update with the correct link to your profile
