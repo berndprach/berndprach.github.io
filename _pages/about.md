@@ -13,8 +13,6 @@ supervised by [Christoph Lampert](https://cvml.ista.ac.at/).
 I am interested in Robust Computer Vision, Software Engineering and Trustworthy AI.
 I'm currently working on certifiably robust models, and try to improve various aspects of 1-Lipschitz networks.
 
-Looking for industry opportunities in machine learning, software development or research starting around September 2025.
-
 Find me on 
 [GitHub](https://github.com/berndprach),
 [Google Scholar](https://scholar.google.com/citations?user=m5ZzcLEAAAAJ),
