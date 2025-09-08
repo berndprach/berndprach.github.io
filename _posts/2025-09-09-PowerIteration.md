@@ -6,7 +6,7 @@ excerpt: '
 	Power iteration is a widely used algorithm for constructing 1-Lipschitz layers.
 	In this blog post we explore many steps are required to obtain reliable guarantees. 
 	The takeaway? Far more than expected.
-	<img src="/images/power_iterations/main.png" alt="Power Iteration Convergence" width="1000"/>'
+	<img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>'
 tags:
   - 1-Lipschitz
   - Power Iteration
@@ -33,11 +33,8 @@ with worst-case weights.
 As the plot reveals, for the first thousand steps, 
 power iteration **underestimates** the Lipschitz constant by more than 10%
 
-<img src="/images/power_iterations/main.png" alt="Power Iteration Convergence" width="1000"/>'
+<img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>'
 
 
-
-
-# The Math
-
-
+# 🧮 The Math
+*To be continued soon*
