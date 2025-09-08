@@ -6,7 +6,7 @@ excerpt: '
 	Power iteration is a widely used algorithm for constructing 1-Lipschitz layers.
 	In this blog post we explore many steps are required to obtain reliable guarantees. 
 	The takeaway? Far more than expected.
-	<img src="/images/star_plot_line.png" alt="Radar plot of results" width="1200"/>'
+	<img src="/images/power_iterations/main.png" alt="Power Iteration Convergence" width="1000"/>'
 tags:
   - 1-Lipschitz
   - Power Iteration
@@ -14,20 +14,30 @@ tags:
 
 
 Power iteration is a widely used algorithm for constructing 1-Lipschitz neural networks. 
-It's a simple way of computing the Lipschitz constant of any linear layer.
-However, there is one problem with the approach:
-Instead of the upper bound to the Lipschitz constant we want, at every step it only gives us a lower bound instead.
-Therefore, is is crucial to ensure Power Iteration is run to convergence so that we can have some trust in the
-guarantees.
+It's a simple and efficient way to estimate the Lipschitz constant of any linear layer.
+However, there’s a subtle but important issue:
+At each step, power iteration provides a **lower bound** on the spectral norm, and not the upper bound we actually need. 
+This means that unless the algorithm is run to convergence, the guarantees we rely on may be misleading.
 
-In this blog post we want to evaluate what "to convergence" means in the context of 1-Lipschitz networks.
-In particular we are interested in the number of steps required for useful guarantees.
-
-Let's start with the main result first: We might require a lot of steps. 
-Below we show a plot 
+In this blog post we investigate what "to convergence" really means in the context of 1-Lipschitz networks. 
+Specifically, we ask:
+**How many power iteration steps are required to obtain reliable guarantees?**
 
 
+# 💥 The Main Result
+Let's start with the main result first: We might require a lot of steps.
+
+Below is a plot showing the number of power iteration steps on the x-axis 
+and the estimated Lipschitz constant on the y-axis for a typical 1-Lipschitz architecture
+with worst-case weights.
+As the plot reveals, for the first thousand steps, 
+power iteration **underestimates** the Lipschitz constant by more than 10%
+
+<img src="/images/power_iterations/main.png" alt="Power Iteration Convergence" width="1000"/>'
 
 
+
+
+# The Math
 
 
