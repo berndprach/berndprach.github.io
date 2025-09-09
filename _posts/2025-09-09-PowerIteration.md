@@ -13,10 +13,11 @@ tags:
 ---
 
 
-Power iteration is a widely used algorithm for constructing 1-Lipschitz neural networks.
+Power iteration is a widely used algorithm for constructing 
+[1-Lipschitz neural networks](https://openaccess.thecvf.com/content/CVPR2024/papers/Prach_1-Lipschitz_Layers_Compared_Memory_Speed_and_Certifiable_Robustness_CVPR_2024_paper.pdf).
 It's a simple and efficient way to estimate the Lipschitz constant of any linear layer.
-However, there’s a subtle but important issue:
-At each step, power iteration provides a **lower bound** on the spectral norm, and not the upper bound we actually need.
+However, there is an important issue: Power iteration provides a **lower bound** of the spectral norm at each step, 
+and not the upper bound we actually need for robustness guarantees.
 This means that unless the algorithm is run to convergence, the guarantees we rely on may be misleading.
 
 In this blog post we investigate what "to convergence" really means in the context of 1-Lipschitz networks.
@@ -166,7 +167,7 @@ This means that by taking the estimation error $$\epsilon$$  into account,
 we can still obtain sound robustness guarantees.
 
 
-## 🧠 Conclusion
+# 🏁 Final Thoughts
 
 Power iteration is a simple and efficient method for estimating the Lipschitz constant of linear layers.
 However, the number of steps is often chosen arbitrarily. This can lead to underestimating
@@ -181,3 +182,5 @@ We hope that future work will take these convergence requirements into account w
 and certifying 1-Lipschitz networks.
 
 
+<img src="/images/ISTA_Logo.png" alt="Power Iteration Convergence" width="200"/>'
+Work done at [ISTA](https://ist.ac.at/de/forschung/lampert-group/) under the supervision of [Christoph Lampert](https://cvml.ista.ac.at/)
