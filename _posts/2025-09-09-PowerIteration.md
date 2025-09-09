@@ -1,6 +1,6 @@
 ---
-title: 'How many Power Iteration Steps do 1-Lipschitz networks need?'
-date: 2025-08-27
+title: 'How Many Power Iteration Steps do 1-Lipschitz Networks Need?'
+date: 2025-09-09
 permalink: /blog-posts/2025/09/PowerIteration/
 excerpt: '
 	Power iteration is a widely used algorithm for constructing 1-Lipschitz layers.
