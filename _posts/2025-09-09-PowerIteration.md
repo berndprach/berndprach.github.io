@@ -18,7 +18,7 @@ Power iteration is a widely used algorithm for constructing
 It's a simple and efficient way to estimate the Lipschitz constant of any linear layer.
 However, there is an important issue: Power iteration provides a **lower bound** of the spectral norm at each step, 
 and not the upper bound we actually need for robustness guarantees.
-This means that unless the algorithm is run to convergence, the guarantees we rely on may be misleading.
+This means that unless the algorithm is run to convergence, we cannot use the estimates for robustness guarantees.
 
 In this blog post we investigate what "to convergence" really means in the context of 1-Lipschitz networks.
 Specifically, we ask:
@@ -26,18 +26,19 @@ Specifically, we ask:
 
 
 # 💥 The Main Result
-Let's start with the main result first: We might require a lot of steps.
+Let's start with the main result first: 
+Reliable estimates require far more steps than commonly assumed.
 
-To reduce the relative error to $$\le 1%$$, we might actually need as many
+For example, to reduce the relative error to $$\le 1%$$, we might actually need as many
 as **15,000 power iteration steps** for each layer of a network.
 
-We can also explicitly construct weight matrices such that for the first thousand steps,
-power iteration **underestimates** the Lipschitz constant of a standard architecture by more than 10%.
-We visualized this in the plot below.
+We can explicitly construct weight matrices where power iteration underestimates 
+the Lipschitz constant of a standard architecture by more than 10% for the first thousand steps.
 
 <img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>
 
-Below I will describe the details of those results.
+Let’s now unpack the details behind these results.
+
 
 # 🧮 The Math
 
@@ -151,12 +152,14 @@ as typical practice in power iteration.
 Below we show the results for two different values of $$\delta$$.
 The findings confirm that a large number of power iteration steps are required to obtain reliable estimates.
 
-The first experiment we choose a $$\delta$$ to create a relative error of $$>10\%$$.
-And indeed, in order to guarantee being within 10%, in our experiments 1,000 steps are needed. 
+The first experiment we choose a $$\delta$$ to make it difficult for power iteration 
+to reduce the relative error below $$10\%$$.
+And indeed, in order to get an estimate within $$10\%$$ of the true Lipschitz constant, 
+in our experiments 1,000 steps are needed. 
 
 <img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>
 
-In the second experiment we set $$\delta$$ to make it hard to reduce the relative error below $$1\%$$.
+In the second experiment, we select $$\delta$$ with relative error of $$1\%$$ in mind.
 In this case we required about 10,000 steps of power iteration to get a relative error $$\le1\%$$.
 
 <img src="/images/power_iteration/main_1percent.png" alt="Power Iteration Convergence" width="1000"/>
@@ -173,7 +176,7 @@ This means that by taking the estimation error $$\epsilon$$  into account,
 we can still obtain sound robustness guarantees.
 
 
-# 🏁 Final Thoughts
+# 📌 Final Thoughts
 
 Power iteration is a simple and efficient method for estimating the Lipschitz constant of linear layers.
 However, the number of steps is often chosen arbitrarily. This can lead to underestimating
@@ -188,6 +191,7 @@ We hope that future work will take these convergence requirements into account w
 and certifying 1-Lipschitz networks.
 
 
-<img src="/images/ISTA_Logo.png" alt="Power Iteration Convergence" width="200"/>'
+<img src="/images/ISTA_Logo.png" alt="Power Iteration Convergence" width="200"/>
 
-Work done at [ISTA](https://ist.ac.at/de/forschung/lampert-group/) under the supervision of [Christoph Lampert](https://cvml.ista.ac.at/)
+<small>Work done at [ISTA](https://ist.ac.at/de/forschung/lampert-group/) 
+under the supervision of [Christoph Lampert](https://cvml.ista.ac.at/)</small>
