@@ -4,7 +4,8 @@ date: 2025-07-10
 permalink: /blog-posts/2025/07/AreLMMsRobust/
 excerpt: 'In this blog post we investigate whether Large Multimodal Models (LMMs) are robust 
 to small perturbations of input images. We find that this is not the case, we manage to fool
-Phi-4-multimodal-instruct by small changes to its inputs.'
+Phi-4-multimodal-instruct by small changes to its inputs.
+<img src="/images/blog-posts/LMMRobustness/lmm_robustness.png" alt="LMM Robustness" width="500"/>'
 tags:
   - LLM
   - Adversarial Robustness
