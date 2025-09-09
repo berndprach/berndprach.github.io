@@ -13,13 +13,13 @@ tags:
 ---
 
 
-Power iteration is a widely used algorithm for constructing 1-Lipschitz neural networks. 
+Power iteration is a widely used algorithm for constructing 1-Lipschitz neural networks.
 It's a simple and efficient way to estimate the Lipschitz constant of any linear layer.
 However, there’s a subtle but important issue:
-At each step, power iteration provides a **lower bound** on the spectral norm, and not the upper bound we actually need. 
+At each step, power iteration provides a **lower bound** on the spectral norm, and not the upper bound we actually need.
 This means that unless the algorithm is run to convergence, the guarantees we rely on may be misleading.
 
-In this blog post we investigate what "to convergence" really means in the context of 1-Lipschitz networks. 
+In this blog post we investigate what "to convergence" really means in the context of 1-Lipschitz networks.
 Specifically, we ask:
 **How many power iteration steps are required to obtain reliable guarantees?**
 
@@ -75,7 +75,7 @@ It is sufficient to ensure that the estimate is **within a small margin**.
 This tolerance still allows us to make meaningful robustness guarantees,
 by accounting for the potential estimation error in our bounds.
 
-## Analysing hard cases.
+## 🧠 Analysing Hard Cases
 In order to better understand how power iteration behaves in the worst case,
 we will construct a matrix in this section that power iteration struggles with.
 
@@ -115,14 +115,14 @@ $$ k \ge \frac{1}{2\delta} \log(d-1).$$
 To estimate the Lipschitz constant of a single layer within **1%**, 
 setting $$ \delta = 0.02 $$ shows that we might require at least
 $$ k \ge 25 \log(d-1)$$ iterations. 
-If we want the estimate to be within $$0.1%$$, this increases to $$ k \ge 250 \log(d-1)$$.
+If we want the estimate to be within **0.1%**, this increases to $$ k \ge 250 \log(d-1)$$.
 
 Now consider a network with $$l$$ linear layers.
-Since the overall Lipschitz constant can grow like the **product** of the layer-wise constants,  
+Since the overall Lipschitz constant can grow like the **product** of the layer-wise constants,
 we must ensure each layer’s estimate is extremely tight.
 
 To achieve a network-level relative error of $$\epsilon$$,
-each layer must be estimated within approximately $$\epsilon / l$$.  
+each layer must be estimated within approximately $$\epsilon / l$$.
 This leads to the requirement:
 
 $$ k > \frac{l}{2 \epsilon} \log(d-1)$$
@@ -130,11 +130,23 @@ $$ k > \frac{l}{2 \epsilon} \log(d-1)$$
 Plugging in numbers from our [comparison paper](https://berndprach.github.io/publication/1LipschitzLayersCompared):
 If we assume $$l = 27$$, $$d \sim 2^{16}$$ for early convolutional layers, 
 then guaranteeing a good estimation of the Lipschitz constant (within 1%) requires at least
-**15,000 steps** of the power method per layer.
+**15,000 steps** of the power iteration per layer.
 
-This is much more than many current works aiming to guarantee a small Lipschitz constant do.
+This is much more steps than many current works aiming to guarantee a small Lipschitz constant do.
+Therefore, there is a possibility that some of these works overestimated the robustness of their
+networks.
 
-## 🔬 Experiment: Measuring Convergence in Practice
+# 🔬 Experiment: Measuring Convergence in Practice
+
+
+# Results:
+We do need a lot of power iteration steps to get a reliable estimate of the Lipschitz constant.
+In order to guarantee being within 10%, at least 1,000 steps are needed. To get within 1%,
+we might need to do 10,000 steps of power iteration. See the results below:
+
+<img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>'
+<img src="/images/power_iteration/main_1percent.png" alt="Power Iteration Convergence" width="1000"/>'
+
 
 *To be continued soon*
 
