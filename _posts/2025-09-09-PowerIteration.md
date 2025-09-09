@@ -28,19 +28,21 @@ Specifically, we ask:
 # 💥 The Main Result
 Let's start with the main result first: We might require a lot of steps.
 
-Below is a plot showing the number of power iteration steps on the x-axis 
-and the estimated Lipschitz constant on the y-axis for a typical 1-Lipschitz architecture
-with worst-case weights.
-As the plot reveals, for the first thousand steps, 
-power iteration **underestimates** the Lipschitz constant by more than 10%
+To reduce the relative error to $$\le 1%$$, we might actually need as many
+as **15,000 power iteration steps** for each layer of a network.
 
-<img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>'
+We can also explicitly construct weight matrices such that for the first thousand steps,
+power iteration **underestimates** the Lipschitz constant of a standard architecture by more than 10%.
+We visualized this in the plot below.
 
+<img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>
+
+Below I will describe the details of those results.
 
 # 🧮 The Math
 
 Power iteration is designed to estimate the eigenvalue with the largest magnitude of a matrix.
-It starts with a random initial vector $b_0$, and iteratively computes
+It starts with a random initial vector $$b_0$$, and iteratively computes
 
 $$ b_k = \frac{A b_{k-1}}{\| A b_{k-1}\|_2} 
 \quad \text{and} \quad
@@ -60,13 +62,13 @@ dominant singular vector. However, as long as we initialize $$b_0$$ randomly
 
 The convergence rate on the other hand depends on the **spectral gap** of $$A$$.
 It is defined as $$\lambda_1 \ / \ \lambda_2$$,
-the ratio between the largest and second-largest singular values.  
+the ratio between the largest and second-largest singular values.
 If this gap is small (i.e., the top singular values are close), convergence slows dramatically.
 In worst-case scenarios, there is no limit on the amount of iterations required
 until convergence to the correct value.
 
 Unfortunately, for trained Lipschitz networks we believe there is a high chance for 
-worst-case scenarios to occur, since the networks are optimized ``against´´ power iteration.
+worst-case scenarios to occur, since the networks are optimized "against" power iteration.
 As a result, we might underestimate the Lipschitz constant of our networks, 
 leading the false guarantees of robustness.
 
@@ -139,7 +141,7 @@ networks.
 
 # 🔬 Experiment: Measuring Convergence in Practice
 To validate our theoretical findings,
-we [simulated}(add link) running power iteration on every layer of a network to estimate its overall Lipschitz constant.
+we [simulated](add link) running power iteration on every layer of a network to estimate its overall Lipschitz constant.
 As in the theoretical analysis, we assumed $$l=27$$ layers and input dimension $$d=2^{16}$$. 
 We used the same diagonal matrices $$M$$. 
 Unlike above, in our experiments, we sampled the initial vector randomly, 
@@ -149,11 +151,15 @@ as typical practice in power iteration.
 Below we show the results for two different values of $$\delta$$.
 The findings confirm that a large number of power iteration steps are required to obtain reliable estimates.
 
-In order to guarantee being within 10%, in our experiments 1,000 steps are needed. 
-To get the relative error down to 1%, we require 10,000 steps of power iteration. 
+The first experiment we choose a $$\delta$$ to create a relative error of $$>10\%$$.
+And indeed, in order to guarantee being within 10%, in our experiments 1,000 steps are needed. 
 
-<img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>'
-<img src="/images/power_iteration/main_1percent.png" alt="Power Iteration Convergence" width="1000"/>'
+<img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>
+
+In the second experiment we set $$\delta$$ to make it hard to reduce the relative error below $$1\%$$.
+In this case we required about 10,000 steps of power iteration to get a relative error $$\le1\%$$.
+
+<img src="/images/power_iteration/main_1percent.png" alt="Power Iteration Convergence" width="1000"/>
 
 For details see our [code](add link).
 
@@ -183,4 +189,5 @@ and certifying 1-Lipschitz networks.
 
 
 <img src="/images/ISTA_Logo.png" alt="Power Iteration Convergence" width="200"/>'
+
 Work done at [ISTA](https://ist.ac.at/de/forschung/lampert-group/) under the supervision of [Christoph Lampert](https://cvml.ista.ac.at/)
