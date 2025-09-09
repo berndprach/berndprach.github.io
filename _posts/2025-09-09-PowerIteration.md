@@ -4,8 +4,8 @@ date: 2025-09-09
 permalink: /blog-posts/2025/09/PowerIteration/
 excerpt: '
 	Power iteration is a widely used algorithm for constructing 1-Lipschitz layers.
-	In this blog post we explore many steps are required to obtain reliable guarantees. 
-	The takeaway? Far more than expected.
+	In this blog post we explore how many steps are required to obtain reliable guarantees. 
+	The takeaway? It’s far more than most papers assume.
 	<img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>'
 tags:
   - 1-Lipschitz
@@ -70,7 +70,7 @@ As a result, we might underestimate the Lipschitz constant of our networks,
 leading the false guarantees of robustness.
 
 However, not all hope is lost. For Lipschitz networks, we do not actually need 
-he power method to converge exactly to the true Lipschitz constant. 
+the power method to converge exactly to the true Lipschitz constant. 
 It is sufficient to ensure that the estimate is **within a small margin**.
 This tolerance still allows us to make meaningful robustness guarantees,
 by accounting for the potential estimation error in our bounds.
@@ -122,7 +122,7 @@ Since the overall Lipschitz constant can grow like the **product** of the layer-
 we must ensure each layer’s estimate is extremely tight.
 
 To achieve a network-level relative error of $$\epsilon$$,
-each layer must be estimated within approximately $$\epsilon / l$$.
+each layer must be estimated with error approximately $$\epsilon / l$$.
 This leads to the requirement:
 
 $$ k > \frac{l}{2 \epsilon} \log(d-1)$$
@@ -137,18 +137,47 @@ Therefore, there is a possibility that some of these works overestimated the rob
 networks.
 
 # 🔬 Experiment: Measuring Convergence in Practice
+To validate our theoretical findings,
+we [simulated}(add link) running power iteration on every layer of a network to estimate its overall Lipschitz constant.
+As in the theoretical analysis, we assumed $$l=27$$ layers and input dimension $$d=2^{16}$$. 
+We used the same diagonal matrices $$M$$. 
+Unlike above, in our experiments, we sampled the initial vector randomly, 
+as typical practice in power iteration.
 
+## 📈 Results:
+Below we show the results for two different values of $$\delta$$.
+The findings confirm that a large number of power iteration steps are required to obtain reliable estimates.
 
-# Results:
-We do need a lot of power iteration steps to get a reliable estimate of the Lipschitz constant.
-In order to guarantee being within 10%, at least 1,000 steps are needed. To get within 1%,
-we might need to do 10,000 steps of power iteration. See the results below:
+In order to guarantee being within 10%, in our experiments 1,000 steps are needed. 
+To get the relative error down to 1%, we require 10,000 steps of power iteration. 
 
 <img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>'
 <img src="/images/power_iteration/main_1percent.png" alt="Power Iteration Convergence" width="1000"/>'
 
+For details see our [code](add link).
 
-*To be continued soon*
+# 😨 Could It be Even Worse?
+Fortunately, not much. By considering eigenvalues $$\ge 1 - \delta$$
+and eigenvalues $$\le 1- \delta$$ separately, we can actually prove that with
+$$\mathcal{O}(\frac{l}{\epsilon} \log(d-1))$$ iterations, the relative error will
+be at most $$\epsilon$$ with high probability. 
 
+This means that by taking the estimation error $$\epsilon$$  into account, 
+we can still obtain sound robustness guarantees.
+
+
+## 🧠 Conclusion
+
+Power iteration is a simple and efficient method for estimating the Lipschitz constant of linear layers.
+However, the number of steps is often chosen arbitrarily. This can lead to underestimating
+the Lipschitz constant of networks, breaking the guarantees of robustness we aim to get with Lipschitz networks.
+
+In this post, we showed that we do require a lot of steps of power iteration to guarantee a good estimation
+of the Lipschitz constant. In particular, if we want to get relative error of at most **1%**, for a standard
+architecture we might require as many as **15,000 power iteration steps** per layer.
+
+This has serious implications for certified defenses and robustness claims in the literature.
+We hope that future work will take these convergence requirements into account when designing 
+and certifying 1-Lipschitz networks.
 
 
