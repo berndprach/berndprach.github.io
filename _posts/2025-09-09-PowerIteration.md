@@ -61,8 +61,8 @@ The convergence rate on the other hand depends on the **spectral gap** of $$A$$.
 It is defined as $$\lambda_1 \ / \ \lambda_2$$,
 the ratio between the largest and second-largest singular values.  
 If this gap is small (i.e., the top singular values are close), convergence slows dramatically.
-In worst-case scenarios, requiring hundreds or even thousands of iterations for a 
-precise estimate.
+In worst-case scenarios, there is no limit on the amount of iterations required
+until convergence to the correct value.
 
 Unfortunately, for trained Lipschitz networks we believe there is a high chance for 
 worst-case scenarios to occur, since the networks are optimized ``against´´ power iteration.
@@ -75,10 +75,66 @@ It is sufficient to ensure that the estimate is **within a small margin**.
 This tolerance still allows us to make meaningful robustness guarantees,
 by accounting for the potential estimation error in our bounds.
 
-## Lower bound on worst case.
+## Analysing hard cases.
 In order to better understand how power iteration behaves in the worst case,
 we will construct a matrix in this section that power iteration struggles with.
 
+Let the matrix dimension be $$d \times d$$.
+We will consider the diagonal matrix $$M$$, with $$M_{11} = 1$$ and $$M_{ii} = 1 - \delta$$ for $$2 \le i \le d$$
+where $$\delta$$ is a small positive constant. This matrix has a largest eigenvalue of $$1$$.
+
+For simplicity, we will set the initial vector to $$b_0 = \frac{1}{\sqrt{d}}(1, \dots, 1)^\top$$. Similar results
+should hold *with high probability* for random initial vectors.
+
+In this setup, at iteration $$k$$ we have
+
+$$ b_k 
+= \frac{\left( 1,\ (1 - \delta)^k,\ \dots,\ (1 - \delta)^k) \right) ^\top}{\sqrt{1 + (d-1) (1 - \delta)^{2k}}} $$
+
+and the estimated eigenvalue is
+
+$$ \mu_k 
+= \langle b_k,\ b_{k+1} \rangle 
+= \frac{1 + (d-1) (1 - \delta)^{2k+1}}{1 + (d-1) (1 - \delta)^{2k}}
+= 1 - \delta \frac{(d-1) (1 - \delta)^{2k}}{1 + (d-1) (1 - \delta)^{2k}}.$$
+
+To ensure, for example, that $$\mu_k \ge 1 - \frac12 \delta$$, we require
+
+$$ (d-1) (1 - \delta)^{2k} \le 1,$$
+
+or equivalently,
+
+$$ \log(d-1) + 2k * \log(1 - \delta) \le 0,$$
+
+Using the approximation $$1 - \delta \sim \exp(-\delta)$$ for small $$\delta$$, we get the requirement that
+
+$$ k \ge \frac{1}{2\delta} \log(d-1).$$
+
+## 📊 Practical Implications
+
+To estimate the Lipschitz constant of a single layer within **1%**, 
+setting $$ \delta = 0.02 $$ shows that we might require at least
+$$ k \ge 25 \log(d-1)$$ iterations. 
+If we want the estimate to be within $$0.1%$$, this increases to $$ k \ge 250 \log(d-1)$$.
+
+Now consider a network with $$l$$ linear layers.
+Since the overall Lipschitz constant can grow like the **product** of the layer-wise constants,  
+we must ensure each layer’s estimate is extremely tight.
+
+To achieve a network-level relative error of $$\epsilon$$,
+each layer must be estimated within approximately $$\epsilon / l$$.  
+This leads to the requirement:
+
+$$ k > \frac{l}{2 \epsilon} \log(d-1)$$
+
+Plugging in numbers from our [comparison paper](https://berndprach.github.io/publication/1LipschitzLayersCompared):
+If we assume $$l = 27$$, $$d \sim 2^{16}$$ for early convolutional layers, 
+then guaranteeing a good estimation of the Lipschitz constant (within 1%) requires at least
+**15,000 steps** of the power method per layer.
+
+This is much more than many current works aiming to guarantee a small Lipschitz constant do.
+
+## 🔬 Experiment: Measuring Convergence in Practice
 
 *To be continued soon*
 
