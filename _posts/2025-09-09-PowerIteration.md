@@ -29,11 +29,11 @@ Specifically, we ask:
 Let's start with the main result first: 
 Reliable estimates require far more steps than commonly assumed.
 
-For example, to reduce the relative error to $$\le 1%$$, we might actually need as many
+For example, to reduce the relative error to $$\le 1\%$$, we might actually need as many
 as **15,000 power iteration steps** for each layer of a network.
 
-We can explicitly construct weight matrices where power iteration underestimates 
-the Lipschitz constant of a standard architecture by more than 10% for the first thousand steps.
+We can also explicitly construct weight matrices where power iteration underestimates 
+the Lipschitz constant of a standard architecture by more than 10% for the first 1,000 steps.
 
 <img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>
 
@@ -114,12 +114,27 @@ Using the approximation $$1 - \delta \sim \exp(-\delta)$$ for small $$\delta$$, 
 
 $$ k \ge \frac{1}{2\delta} \log(d-1).$$
 
+Similarly, in order to get $$\mu_k \ge 1 - \frac{9}{10} \delta$$, we require
+
+$$k \ge \frac{1}{2\delta} \log \left( \frac{d-1}{9} \right)$$.
+
 ## 📊 Practical Implications
 
-To estimate the Lipschitz constant of a single layer within **1%**, 
-setting $$ \delta = 0.02 $$ shows that we might require at least
-$$ k \ge 25 \log(d-1)$$ iterations. 
-If we want the estimate to be within **0.1%**, this increases to $$ k \ge 250 \log(d-1)$$.
+The result above tells us that for any $$\epsilon$$, if we set $$\delta = \frac{10}{9} \epsilon$$,
+then there exists a matric $$M$$ (given above), for which $$\mu_k \ge 1 - \epsilon$$ only when
+
+$$k \ge \frac{1}{2\delta} \log \left( \frac{d-1}{9} \right)$$.
+
+So for any $$\epsilon$$, to guarantee a relative error of $$\le \epsilon$$, we need at least
+
+$$\frac{9}{20 \epsilon} \log \left( \frac{d-1}{9} \right)$$
+
+steps of power iteration (and potentially even more).
+
+
+For example, to estimate the Lipschitz constant of a single layer within **1%**,
+we might require $$\ge 45 \log(d-1) - 45 \log(9)$$ power iterations. 
+To get within **0.1%**, this increases to $$ \ge 450 \log(d-1) - 450 \log(9)$$.
 
 Now consider a network with $$l$$ linear layers.
 Since the overall Lipschitz constant can grow like the **product** of the layer-wise constants,
@@ -129,12 +144,13 @@ To achieve a network-level relative error of $$\epsilon$$,
 each layer must be estimated with error approximately $$\epsilon / l$$.
 This leads to the requirement:
 
-$$ k > \frac{l}{2 \epsilon} \log(d-1)$$
+$$\frac{9 l}{20 \epsilon} \log \left( \frac{d-1}{9} \right)$$
 
 Plugging in numbers from our [comparison paper](https://berndprach.github.io/publication/1LipschitzLayersCompared):
 If we assume $$l = 27$$, $$d \sim 2^{16}$$ for early convolutional layers, 
 then guaranteeing a good estimation of the Lipschitz constant (within 1%) requires at least
-**15,000 steps** of the power iteration per layer.
+**10,000 steps** of the power iteration per layer.
+Even to just guarantee a relative error of $$10\%$$, needs at least 1000 steps per layer.
 
 This is much more steps than many current works aiming to guarantee a small Lipschitz constant do.
 Therefore, there is a possibility that some of these works overestimated the robustness of their
@@ -194,4 +210,4 @@ and certifying 1-Lipschitz networks.
 <img src="/images/ISTA_Logo.png" alt="Power Iteration Convergence" width="200"/>
 
 <small>Work done at [ISTA](https://ist.ac.at/de/forschung/lampert-group/) 
-under the supervision of [Christoph Lampert](https://cvml.ista.ac.at/)</small>
+under the supervision of [Christoph Lampert](https://cvml.ista.ac.at/).</small>
