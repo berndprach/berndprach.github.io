@@ -124,7 +124,7 @@ The result above tells us that for any $$\epsilon$$, if we set $$\delta = \frac{
 then for the matrix $$M$$ defined above, $$\mu_k \ge 1 - \epsilon$$ only when
 $$k \ge \frac{1}{2\delta} \log \left( \frac{d-1}{9} \right).$$
 
-So for any $$\epsilon$$, to guarantee a relative error of at most $$\epsilon$$, 
+So for any $$\epsilon$$, to **guarantee a relative error of at most $$\epsilon$$**, 
 we need at least
 
 $$\frac{9}{20 \epsilon} \log \left( \frac{d-1}{9} \right)$$
