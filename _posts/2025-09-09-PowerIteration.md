@@ -116,16 +116,16 @@ $$ k \ge \frac{1}{2\delta} \log(d-1).$$
 
 Similarly, in order to get $$\mu_k \ge 1 - \frac{9}{10} \delta$$, we require
 
-$$k \ge \frac{1}{2\delta} \log \left( \frac{d-1}{9} \right)$$.
+$$k \ge \frac{1}{2\delta} \log \left( \frac{d-1}{9} \right).$$
 
 ## 📊 Practical Implications
 
 The result above tells us that for any $$\epsilon$$, if we set $$\delta = \frac{10}{9} \epsilon$$,
-then there exists a matric $$M$$ (given above), for which $$\mu_k \ge 1 - \epsilon$$ only when
+then for the matrix $$M$$ defined above, $$\mu_k \ge 1 - \epsilon$$ only when
+$$k \ge \frac{1}{2\delta} \log \left( \frac{d-1}{9} \right).$$
 
-$$k \ge \frac{1}{2\delta} \log \left( \frac{d-1}{9} \right)$$.
-
-So for any $$\epsilon$$, to guarantee a relative error of $$\le \epsilon$$, we need at least
+So for any $$\epsilon$$, to guarantee a relative error of at most $$\epsilon$$, 
+we need at least
 
 $$\frac{9}{20 \epsilon} \log \left( \frac{d-1}{9} \right)$$
 
