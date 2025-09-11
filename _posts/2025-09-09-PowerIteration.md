@@ -6,7 +6,7 @@ excerpt: '
 	Power iteration is a widely used algorithm for constructing 1-Lipschitz layers.
 	In this blog post we explore how many steps are required to obtain reliable guarantees. 
 	The takeaway? It’s far more than most papers assume.
-	<img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>'
+	<img src="/images/power_iteration/main_target_1percent.png" alt="Power Iteration Convergence" width="1000"/>'
 tags:
   - 1-Lipschitz
   - Power Iteration
@@ -38,7 +38,7 @@ We can also explicitly construct weight matrices where power iteration underesti
 the Lipschitz constant for a long time.
 We show the estimate of the Lipschitz constant at every step in the plot below.
 
-<img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>
+<img src="/images/power_iteration/main_target_1percent.png" alt="Power Iteration Convergence" width="1000"/>
 
 Let’s now unpack the details behind these results.
 
@@ -93,6 +93,9 @@ where $$\delta$$ is a small positive constant. This matrix has a largest eigenva
 For simplicity, we will set the initial vector to $$b_0 = \frac{1}{\sqrt{d}}(1, \dots, 1)^\top$$. Similar results
 should hold *with high probability* for random initial vectors.
 
+<details>
+    <summary> With a bit of math we arrive at the following result: </summary>
+
 In this setup, at iteration $$k$$ we have
 
 $$ b_k 
@@ -121,21 +124,24 @@ Similarly, for any $$0 < \theta < 1$$, in order to get $$\mu_k \ge 1 - \theta \d
 
 $$k \ge \frac{1}{2\delta} \log \left( (d-1) \frac{1 - \theta}{\theta} \right).$$
 
-## 📊 Practical Implications
+Defining $$\epsilon = \frac{\epsilon}{\theta}$$, gives us the following result:
+</details>
 
-The result above tells us that for any $$\epsilon$$, if we set $$\delta = \frac{\epsilon}{\theta}$$
-(for any $$\theta \in [0, 1]$$),
-then for the matrix $$M$$ defined above, $$\mu_k \ge 1 - \epsilon$$ only when
+For any $$\epsilon$$ and any $$\theta \in [0, 1]$$, 
+if we set $$\delta = \frac{\epsilon}{\theta}$$ in the matrix $$M$$ defined above,
+we get an estimate $$\mu_k \ge 1 - \epsilon$$ only when
+
 $$k \ge \frac{\theta}{2\epsilon} \log \left( (d-1) \frac{1 - \theta}{\theta} \right).$$
 
-We can e.g. choose $$\theta=0.9$$.
+## 📊 Practical Implications
+
+In the result above we can e.g. choose $$\theta=0.9$$.
 Then for any $$\epsilon$$, to **guarantee a relative error of at most $$\epsilon$$**, 
 we need at least
 
 $$\frac{9}{20 \epsilon} \log \left( \frac{d-1}{9} \right)$$
 
 steps of power iteration (and potentially even more).
-
 
 For example, to estimate the Lipschitz constant of a single layer within **1%**,
 we might require $$\ge 45 \log \left( \frac{d-1}{9} \right)$$ power iterations. 
@@ -154,7 +160,6 @@ $$\frac1l \log \left( \frac1{1-\epsilon} \right)$$.
 This means the number of power iteration steps required becomes
 
 $$
-% \frac{9 l}{20 \epsilon} \log \left( \frac{d-1}{9} \right).
 \frac{9 l}{20 \log(1/(1-\epsilon))} \log \left( \frac{d-1}{9} \right).
 $$
 
@@ -180,15 +185,15 @@ as typical practice in power iteration.
 Below we show the results for two different values of $$\delta$$.
 The findings confirm our theoretical results.
 
-The first experiment we choose a $$\delta = \frac{10}{100} / 0.9$$ to make it difficult for power iteration 
+The first experiment we choose a $$\delta$$ to make it difficult for power iteration 
 to reduce the relative error below $$10\%$$.
 And indeed, in order to get an estimate within $$10\%$$ of the true Lipschitz constant, 
 in our experiments 1,000 steps are needed. 
 
 <img src="/images/power_iteration/main_target_10percent.png" alt="Power Iteration Convergence" width="1000"/>
 
-In the second experiment, we set $$\delta = \frac{1}{100} / 0.9$$ with relative error of $$1\%$$ in mind.
-In this case we require about 10,000 steps of power iteration to get a relative error $$\le1\%$$.
+In the second experiment, we set $$\delta$$ with relative error of $$1\%$$ in mind.
+In this case we require more than 10,000 steps of power iteration to get a relative error $$\le1\%$$.
 
 <img src="/images/power_iteration/main_target_1percent.png" alt="Power Iteration Convergence" width="1000"/>
 
@@ -211,7 +216,7 @@ into one that bounds the relative estimation error $$\epsilon$$ with high probab
 
 <details>
     <summary> Proof: </summary>
-    * coming soon *
+    *coming soon*
 </details>
 
 
