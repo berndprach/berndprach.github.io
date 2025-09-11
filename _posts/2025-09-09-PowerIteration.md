@@ -144,9 +144,9 @@ we must ensure each layer’s estimate is extremely tight.
 
 To achieve a network-level relative error of $$\epsilon$$,
 each layer must be estimated with error approximately $$\epsilon / l$$.
-This leads to the requirement:
+This means the number of power iteration steps required becomes
 
-$$\frac{9 l}{20 \epsilon} \log \left( \frac{d-1}{9} \right)$$
+$$\frac{9 l}{20 \epsilon} \log \left( \frac{d-1}{9} \right).$$
 
 Plugging in numbers from our [comparison paper](https://berndprach.github.io/publication/1LipschitzLayersCompared):
 If we assume $$l = 27$$, $$d \sim 2^{16}$$ for early convolutional layers, 
@@ -170,17 +170,17 @@ as typical practice in power iteration.
 Below we show the results for two different values of $$\delta$$.
 The findings confirm our theoretical results.
 
-The first experiment we choose a $$\delta$$ to make it difficult for power iteration 
+The first experiment we choose a $$\delta = \frac{10}{100} / 0.9$$ to make it difficult for power iteration 
 to reduce the relative error below $$10\%$$.
 And indeed, in order to get an estimate within $$10\%$$ of the true Lipschitz constant, 
 in our experiments 1,000 steps are needed. 
 
-<img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>
+<img src="/images/power_iteration/main_target_10percent.png" alt="Power Iteration Convergence" width="1000"/>
 
-In the second experiment, we select $$\delta$$ with relative error of $$1\%$$ in mind.
+In the second experiment, we set $$\delta = \frac{1}{100} / 0.9$$ with relative error of $$1\%$$ in mind.
 In this case we required about 10,000 steps of power iteration to get a relative error $$\le1\%$$.
 
-<img src="/images/power_iteration/main_1percent.png" alt="Power Iteration Convergence" width="1000"/>
+<img src="/images/power_iteration/main_target_1percent.png" alt="Power Iteration Convergence" width="1000"/>
 
 For details see our [code](add link).
 
