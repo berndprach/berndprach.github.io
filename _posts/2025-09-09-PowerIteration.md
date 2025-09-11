@@ -124,7 +124,7 @@ $$k \ge \frac{1}{2\delta} \log \left( (d-1) \frac{1 - \theta}{\theta} \right).$$
 ## 📊 Practical Implications
 
 The result above tells us that for any $$\epsilon$$, if we set $$\delta = \frac{\epsilon}{\theta}$$
-(for any $$\theta$$),
+(for any $$\theta \in [0, 1]$$),
 then for the matrix $$M$$ defined above, $$\mu_k \ge 1 - \epsilon$$ only when
 $$k \ge \frac{\theta}{2\epsilon} \log \left( (d-1) \frac{1 - \theta}{\theta} \right).$$
 
@@ -147,15 +147,22 @@ we must ensure each layer’s estimate is extremely tight.
 
 To achieve a network-level relative error of $$\epsilon$$,
 each layer must be estimated with error approximately $$\epsilon / l$$.
+More precisely, to obtain a network level relative error of $$\epsilon$$,
+assuming equal layer errors, 
+each layer must have a relative error smaller than
+$$\frac1l \log \left( \frac1{1-\epsilon} \right)$$.
 This means the number of power iteration steps required becomes
 
-$$\frac{9 l}{20 \epsilon} \log \left( \frac{d-1}{9} \right).$$
+$$
+% \frac{9 l}{20 \epsilon} \log \left( \frac{d-1}{9} \right).
+\frac{9 l}{20 \log(1/(1-\epsilon))} \log \left( \frac{d-1}{9} \right).
+$$
 
 Plugging in numbers from our [comparison paper](https://berndprach.github.io/publication/1LipschitzLayersCompared):
 If we assume $$l = 27$$, $$d \sim 2^{16}$$ for early convolutional layers, 
 then guaranteeing a good estimation of the Lipschitz constant (within 1%) requires at least
 **10,000 steps** of the power iteration per layer.
-Even to just guarantee a relative error of $$10\%$$ needs at least 1000 steps per layer.
+Even to just guarantee a relative error of $$10\%$$ needs at least 1,000 steps per layer.
 
 This is much more steps than many current works aiming to guarantee a small Lipschitz constant do.
 Therefore, there is a possibility that some of these works overestimated the robustness of their
@@ -188,13 +195,25 @@ In this case we require about 10,000 steps of power iteration to get a relative 
 For details see our [code](add link).
 
 # 😨 Could It be Even Worse?
-Fortunately, not much. By considering eigenvalues $$\ge 1 - \delta$$
-and eigenvalues $$\le 1- \delta$$ separately, we can actually prove that with
-$$\mathcal{O}(\frac{l}{\epsilon} \log((d-1) \frac{l}{\epsilon}))$$ iterations, the relative error will
-be at most $$\epsilon$$ with high probability. 
+Fortunately, not much. 
+In particular, if we assume that the initial vector $$b_0$$ for power iteration has
+magnitude $$t$$ in the direction of an eigenvector with maximal magnitude,
+we can show that we need at most
 
-This means that by taking the estimation error $$\epsilon$$  into account, 
-we can still obtain sound robustness guarantees.
+$$\frac{1}{2\epsilon} \left( 1 + \log\left( \frac{1-t^2}{t^2} \right) \right) $$
+
+steps of power iteration to reach a relative error of $$\epsilon$$.
+In particular this means that we can convert any bound on $$t$$ that holds with high probability,
+into one on the relative  number of steps.
+
+In particular, we can convert any lower bound on $$t$$ that holds with high probability,
+into one that bounds the relative estimation error $$\epsilon$$ with high probability.
+
+<details>
+    <summary> Proof: </summary>
+    * coming soon *
+</details>
+
 
 
 # 📌 Final Thoughts
@@ -205,7 +224,7 @@ the Lipschitz constant of networks, breaking the guarantees of robustness we aim
 
 In this post, we showed that we do require a lot of steps of power iteration to guarantee a good estimation
 of the Lipschitz constant. In particular, if we want to get relative error of at most **1%**, for a standard
-architecture we might require as many as **15,000 power iteration steps** per layer.
+architecture we might require as many as **10,000 power iteration steps** per layer.
 
 This has serious implications for certified defenses and robustness claims in the literature.
 We hope that future work will take these convergence requirements into account when designing 
