@@ -114,17 +114,19 @@ Using the approximation $$1 - \delta \sim \exp(-\delta)$$ for small $$\delta$$, 
 
 $$ k \ge \frac{1}{2\delta} \log(d-1).$$
 
-Similarly, in order to get $$\mu_k \ge 1 - \frac{9}{10} \delta$$, we require
+Similarly, for any $$0 < \theta < 1$$, in order to get $$\mu_k \ge 1 - \theta \delta$$, we require
 
-$$k \ge \frac{1}{2\delta} \log \left( \frac{d-1}{9} \right).$$
+$$k \ge \frac{1}{2\delta} \log \left( (d-1) \frac{1 - \theta}{\theta} \right).$$
 
 ## 📊 Practical Implications
 
-The result above tells us that for any $$\epsilon$$, if we set $$\delta = \frac{10}{9} \epsilon$$,
+The result above tells us that for any $$\epsilon$$, if we set $$\delta = \frac{\epsilon}{\theta}$$
+(for any $$\theta$$),
 then for the matrix $$M$$ defined above, $$\mu_k \ge 1 - \epsilon$$ only when
-$$k \ge \frac{1}{2\delta} \log \left( \frac{d-1}{9} \right).$$
+$$k \ge \frac{\theta}{2\epsilon} \log \left( (d-1) \frac{1 - \theta}{\theta} \right).$$
 
-So for any $$\epsilon$$, to **guarantee a relative error of at most $$\epsilon$$**, 
+We can e.g. choose $$\theta=0.9$$.
+Then for any $$\epsilon$$, to **guarantee a relative error of at most $$\epsilon$$**, 
 we need at least
 
 $$\frac{9}{20 \epsilon} \log \left( \frac{d-1}{9} \right)$$
@@ -133,8 +135,8 @@ steps of power iteration (and potentially even more).
 
 
 For example, to estimate the Lipschitz constant of a single layer within **1%**,
-we might require $$\ge 45 \log(d-1) - 45 \log(9)$$ power iterations. 
-To get within **0.1%**, this increases to $$ \ge 450 \log(d-1) - 450 \log(9)$$.
+we might require $$\ge 45 \log \left( \frac{d-1}{9} \right)$$ power iterations. 
+To get within **0.1%**, this increases to $$ \ge 450 \log \left( \frac{d-1}{9} \right)$$.
 
 Now consider a network with $$l$$ linear layers.
 Since the overall Lipschitz constant can grow like the **product** of the layer-wise constants,
@@ -150,7 +152,7 @@ Plugging in numbers from our [comparison paper](https://berndprach.github.io/pub
 If we assume $$l = 27$$, $$d \sim 2^{16}$$ for early convolutional layers, 
 then guaranteeing a good estimation of the Lipschitz constant (within 1%) requires at least
 **10,000 steps** of the power iteration per layer.
-Even to just guarantee a relative error of $$10\%$$, needs at least 1000 steps per layer.
+Even to just guarantee a relative error of $$10\%$$ needs at least 1000 steps per layer.
 
 This is much more steps than many current works aiming to guarantee a small Lipschitz constant do.
 Therefore, there is a possibility that some of these works overestimated the robustness of their
@@ -166,7 +168,7 @@ as typical practice in power iteration.
 
 ## 📈 Results:
 Below we show the results for two different values of $$\delta$$.
-The findings confirm that a large number of power iteration steps are required to obtain reliable estimates.
+The findings confirm our theoretical results.
 
 The first experiment we choose a $$\delta$$ to make it difficult for power iteration 
 to reduce the relative error below $$10\%$$.
