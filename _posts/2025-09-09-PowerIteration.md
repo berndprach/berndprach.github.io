@@ -29,11 +29,14 @@ Specifically, we ask:
 Let's start with the main result first: 
 Reliable estimates require far more steps than commonly assumed.
 
-For example, to reduce the relative error to $$\le 1\%$$, we might actually need as many
-as **15,000 power iteration steps** for each layer of a network.
+For example, for a standard Lipschitz architecture,
+to reduce the relative estimation error to $$\le 1\%$$, we might actually need as many
+as **10,000 power iteration steps** for each layer of a network.
+To guarantee a relative error of $$\le 10\%$$, we still need at least 1,000 steps per layer.
 
 We can also explicitly construct weight matrices where power iteration underestimates 
-the Lipschitz constant of a standard architecture by more than 10% for the first 1,000 steps.
+the Lipschitz constant for a long time.
+We show the estimate of the Lipschitz constant at every step in the plot below.
 
 <img src="/images/power_iteration/main.png" alt="Power Iteration Convergence" width="1000"/>
 
@@ -178,7 +181,7 @@ in our experiments 1,000 steps are needed.
 <img src="/images/power_iteration/main_target_10percent.png" alt="Power Iteration Convergence" width="1000"/>
 
 In the second experiment, we set $$\delta = \frac{1}{100} / 0.9$$ with relative error of $$1\%$$ in mind.
-In this case we required about 10,000 steps of power iteration to get a relative error $$\le1\%$$.
+In this case we require about 10,000 steps of power iteration to get a relative error $$\le1\%$$.
 
 <img src="/images/power_iteration/main_target_1percent.png" alt="Power Iteration Convergence" width="1000"/>
 
@@ -187,7 +190,7 @@ For details see our [code](add link).
 # 😨 Could It be Even Worse?
 Fortunately, not much. By considering eigenvalues $$\ge 1 - \delta$$
 and eigenvalues $$\le 1- \delta$$ separately, we can actually prove that with
-$$\mathcal{O}(\frac{l}{\epsilon} \log(d-1))$$ iterations, the relative error will
+$$\mathcal{O}(\frac{l}{\epsilon} \log((d-1) \frac{l}{\epsilon}))$$ iterations, the relative error will
 be at most $$\epsilon$$ with high probability. 
 
 This means that by taking the estimation error $$\epsilon$$  into account, 
