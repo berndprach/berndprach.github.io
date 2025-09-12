@@ -177,7 +177,7 @@ networks.
 
 # 🔬 Experiment: Measuring Convergence in Practice
 To validate our theoretical findings,
-we [simulated](add link) running power iteration on every layer of a network to estimate its overall Lipschitz constant.
+we [simulated](https://github.com/berndprach/power_iteration) running power iteration on every layer of a network to estimate its overall Lipschitz constant.
 As in the theoretical analysis, we assumed $$l=27$$ layers and input dimension $$d=2^{16}$$. 
 We used the same diagonal matrices $$M$$. 
 Unlike above, in our experiments, we sampled the initial vector randomly, 
@@ -199,7 +199,7 @@ In this case we require more than 10,000 steps of power iteration to get a relat
 
 <img src="/images/power_iteration/main_target_1percent.png" alt="Power Iteration Convergence" width="1000"/>
 
-For details see our [code](add link).
+For details see our [code](https://github.com/berndprach/power_iteration).
 
 # 😨 Could It be Even Worse?
 Fortunately, not much. 
@@ -239,7 +239,7 @@ with probability of at least $$p$$.
 
     Then \(\mu_k \ge 1 - \epsilon\) only if
 
-    $$ \sum_{i=1}^{d} t_i^2 \lambda_i^{2k+1} \ge \sum_{i=1}^{d} t_i^2 \lambda_i^{2k} $$
+    $$ \sum_{i=1}^{d} t_i^2 \lambda_i^{2k+1} \ge (1 - \epsilon) \sum_{i=1}^{d} t_i^2 \lambda_i^{2k} $$
 
     or equivalently
 
@@ -250,18 +250,18 @@ with probability of at least $$p$$.
     with \(n=2k+1\) and \(x_1 = \dots = x_{2k} = \frac{\lambda}{2k} \) and \( x_{2k+1} = (1 - \epsilon - \lambda) \)
     which tells us that
 
-    $$ \lambda^{2k} (1 - \epsilon - \lambda) \le (2k)^{2k} \left( \frac{1-\epsilon}{2k+1} \right)^{2k+1} $$.
+    $$ \lambda^{2k} (1 - \epsilon - \lambda) \le (2k)^{2k} \left( \frac{1-\epsilon}{2k+1} \right)^{2k+1}.$$
     
     Remember also that we assumed WLOG that \(\lambda_1 = 1\). 
     Using this, as well as the fact that \(\|t\|_2=1\) we have that:
 
     $$ \begin{align}
     \sum_{i=1}^{d} & t_i^2 \lambda_i^{2k} (\lambda_i + \epsilon - 1) \\
-    &= t_1^2 \epsilon + \sum_{i=2}^{d} t_i^2 \lambda_i^{2k} (\lambda_i + \epsilon - 1) \\
-    &\ge t_1^2 \epsilon + \sum_{i=2}^{d} t_i^2 (2k)^{2k} \left( \frac{1-\epsilon}{2k+1} \right)^{2k+1} \\
-    &\ge t_1^2 \epsilon + \left(1 - t_1^2\right) \left(1 - \frac{1}{2k+1}\right)^{2k+1} \frac{1}{2k} \exp( - \epsilon (2k+1)) \\
-    &\ge t_1^2 \epsilon + \left(1 - t_1^2\right) e \frac{1}{2k} \exp( - 2k \epsilon) \\
-    &\ge t_1^2 \epsilon \left(1 + \frac{1 - t_1^2}{t_1^2} e \frac{1}{2k \epsilon} \exp( - 2k \epsilon) \right) \\
+    &= t_1^2 \epsilon - \sum_{i=2}^{d} t_i^2 \lambda_i^{2k} (1 - \lambda_i - \epsilon) \\
+    &\ge t_1^2 \epsilon - \sum_{i=2}^{d} t_i^2 (2k)^{2k} \left( \frac{1-\epsilon}{2k+1} \right)^{2k+1} \\
+    &\ge t_1^2 \epsilon - \left(1 - t_1^2\right) \left(1 - \frac{1}{2k+1}\right)^{2k+1} \frac{1}{2k} \exp( - \epsilon (2k+1)) \\
+    &\ge t_1^2 \epsilon - \left(1 - t_1^2\right) e \frac{1}{2k} \exp( - 2k \epsilon) \\
+    &\ge t_1^2 \epsilon \left(1 - \frac{1 - t_1^2}{t_1^2} e \frac{1}{2k \epsilon} \exp( - 2k \epsilon) \right) \\
     \end{align} $$
     
     This quantity is \(\ge0\) if 
@@ -275,7 +275,9 @@ with probability of at least $$p$$.
 
     $$\frac{1}{2\epsilon} \left( 1 + \log\left( \frac{1}{t^2} -1 \right) \right) $$
 
-    steps of power iteration to reach a relative error of $$\epsilon$$. QED.
+    steps of power iteration to reach a relative error of \(\epsilon\). 
+
+    QED.
 </details>
 
 We can use the result above to bound the relative error of a network with $$l$$ layers. 
