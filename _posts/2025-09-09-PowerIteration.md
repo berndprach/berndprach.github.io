@@ -103,10 +103,12 @@ $$ b_k
 
 and the estimated eigenvalue is
 
-$$ \mu_k 
-= \langle b_k,\ b_{k+1} \rangle 
-= \frac{1 + (d-1) (1 - \delta)^{2k+1}}{1 + (d-1) (1 - \delta)^{2k}}
-= 1 - \delta \frac{(d-1) (1 - \delta)^{2k}}{1 + (d-1) (1 - \delta)^{2k}}.$$
+$$ \begin{align}
+\mu_k 
+&= \langle b_k,\ b_{k+1} \rangle \\
+&= \frac{1 + (d-1) (1 - \delta)^{2k+1}}{1 + (d-1) (1 - \delta)^{2k}} \\
+= 1 - \delta \frac{(d-1) (1 - \delta)^{2k}}{1 + (d-1) (1 - \delta)^{2k}}.
+\end{align} $$
 
 To ensure, for example, that \(\mu_k \ge 1 - \frac12 \delta\), we require
 
