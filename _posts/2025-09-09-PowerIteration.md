@@ -96,7 +96,7 @@ should hold *with high probability* for random initial vectors.
 <details>
     <summary> With a bit of math we arrive at the following result: </summary>
 
-In this setup, at iteration $$k$$ we have
+In this setup, at iteration $k$ test \[k\] test \( k \) we have
 
 $$ b_k 
 = \frac{\left( 1,\ (1 - \delta)^k,\ \dots,\ (1 - \delta)^k) \right) ^\top}{\sqrt{1 + (d-1) (1 - \delta)^{2k}}} $$
@@ -152,7 +152,7 @@ Since the overall Lipschitz constant can grow like the **product** of the layer-
 we must ensure each layer’s estimate is extremely tight.
 
 To achieve a network-level relative error of $$\epsilon$$,
-each layer must be estimated with error approximately $$\epsilon / l$$.
+each layer must be estimated with error approximately $$\frac{\epsilon}{l}$$.
 More precisely, to obtain a network level relative error of $$\epsilon$$,
 assuming equal layer errors, 
 each layer must have a relative error smaller than
@@ -160,7 +160,7 @@ $$\frac1l \log \left( \frac1{1-\epsilon} \right)$$.
 This means the number of power iteration steps required becomes
 
 $$
-\frac{9 l}{20 \log(1/(1-\epsilon))} \log \left( \frac{d-1}{9} \right).
+\frac{9 l}{20} \log\left(\frac{1}{1-\epsilon}\right)^{-1} \log \left( \frac{d-1}{9} \right).
 $$
 
 Plugging in numbers from our [comparison paper](https://berndprach.github.io/publication/1LipschitzLayersCompared):
@@ -216,7 +216,14 @@ into one that bounds the relative estimation error $$\epsilon$$ with high probab
 
 <details>
     <summary> Proof: </summary>
-    *coming soon*
+    
+    For this proof, WLOG we will assume that the largest eigenvalue is equal to $$1$$.
+    Suppose we are doing power iteration on a matrix $$M$$ with initial vector $$b_0$$. 
+    We will consider a basis of eigenvector $$e_1, \dots e_d$$  of $$M$$ 
+    (with corresponding eigenvalues $$\lambda_1, \dots, \lambda_d$$)
+    and define $$t_1, \dots t_d$$ such that
+    
+    $$ b_0 = \sum_{i=1}^{d} t_i e_i. $$
 </details>
 
 
