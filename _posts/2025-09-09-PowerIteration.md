@@ -107,7 +107,7 @@ $$ \begin{align}
 \mu_k 
 &= \langle b_k,\ b_{k+1} \rangle \\
 &= \frac{1 + (d-1) (1 - \delta)^{2k+1}}{1 + (d-1) (1 - \delta)^{2k}} \\
-= 1 - \delta \frac{(d-1) (1 - \delta)^{2k}}{1 + (d-1) (1 - \delta)^{2k}}.
+&= 1 - \delta \frac{(d-1) (1 - \delta)^{2k}}{1 + (d-1) (1 - \delta)^{2k}}.
 \end{align} $$
 
 To ensure, for example, that \(\mu_k \ge 1 - \frac12 \delta\), we require
@@ -126,7 +126,7 @@ Similarly, for any \(0 < \theta < 1\), in order to get \(\mu_k \ge 1 - \theta \d
 
 $$k \ge \frac{1}{2\delta} \log \left( (d-1) \frac{1 - \theta}{\theta} \right).$$
 
-Defining \(\epsilon = \frac{\epsilon}{\theta}\), gives us the following result:
+Writing \(\delta = \frac{\epsilon}{\theta}\), gives us the following result:
 </details>
 
 For any $$\epsilon$$ and any $$\theta \in [0, 1]$$, 
@@ -204,17 +204,21 @@ For details see our [code](add link).
 # 😨 Could It be Even Worse?
 Fortunately, not much. 
 In particular, if we assume that the initial vector $$b_0$$ for power iteration has
-magnitude $$t$$ in the direction of an eigenvector with maximal magnitude,
-we can show that we need at most
+magnitude $$t$$ in the direction of an eigenvector with maximal magnitude (and $$\|b_0\|_2 = 1$$),
+we can show that (if $$t \le 0.5$$) we need at most
 
-$$\frac{1}{2\epsilon} \left( 1 + \log\left( \frac{1-t^2}{t^2} \right) \right) $$
+$$\frac{1}{2\epsilon} \left( 1 + \log\left( \frac{1}{t^2} -1 \right) \right) $$
 
 steps of power iteration to reach a relative error of $$\epsilon$$.
-In particular this means that we can convert any bound on $$t$$ that holds with high probability,
-into one on the relative  number of steps.
-
 In particular, we can convert any lower bound on $$t$$ that holds with high probability,
-into one that bounds the relative estimation error $$\epsilon$$ with high probability.
+into one that bounds the relative estimation error $$\epsilon$$ (after a fixed number of steps) 
+with high probability:
+For any $$T \le 0.5$$, if $$ t \ge T$$ with probability $$p$$, after $$k$$ steps of power iteration the relative
+error will be 
+
+$$\le \frac{1}{2k} \left( 1 + \log\left( \frac{1}{T^2} - 1 \right) \right)$$
+
+with probability of at least $$p$$.
 
 <details>
     <summary> Proof: </summary>
@@ -226,8 +230,14 @@ into one that bounds the relative estimation error $$\epsilon$$ with high probab
     and define \(t_1, \dots t_d\) such that
     
     $$ b_0 = \sum_{i=1}^{d} t_i e_i. $$
+
+    *.. to be continued soon ..*
 </details>
 
+We can use the result above to bound the relative error of a network with $$l$$ layers. 
+Assume each layer has relative error $$\le \frac{\epsilon}{l}$$. 
+Then power iteration estimates the Lipschitz constant with relative error at most 
+$$\left(1 - \frac{\epsilon}{l}\right)^l \le 1 - \epsilon$$.
 
 
 # 📌 Final Thoughts
