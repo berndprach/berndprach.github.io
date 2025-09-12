@@ -261,7 +261,7 @@ with probability of at least $$p$$.
     &\ge t_1^2 \epsilon + \sum_{i=2}^{d} t_i^2 (2k)^{2k} \left( \frac{1-\epsilon}{2k+1} \right)^{2k+1} \\
     &\ge t_1^2 \epsilon + \left(1 - t_1^2\right) \left(1 - \frac{1}{2k+1}\right)^{2k+1} \frac{1}{2k} \exp( - \epsilon (2k+1)) \\
     &\ge t_1^2 \epsilon + \left(1 - t_1^2\right) e \frac{1}{2k} \exp( - 2k \epsilon) \\
-    &\ge t_1^2 \epsilon * (1 + \frac{1 - t_1^2}{t_1^2} e \frac{1}{2k \epsilon} \exp( - 2k \epsilon) \\
+    &\ge t_1^2 \epsilon \left(1 + \frac{1 - t_1^2}{t_1^2} e \frac{1}{2k \epsilon} \exp( - 2k \epsilon) \right) \\
     \end{align} $$
     
     This quantity is \(\ge0\) if 
@@ -271,12 +271,11 @@ with probability of at least $$p$$.
     for \(W\) the
     <a href="ttps://en.wikipedia.org/wiki/Lambert_W_function">Lambert W function</a>.
 
-    In particular, since \(W(z)\) \le \log(z)\), it's enough to have
+    In particular, since \(W(z) \le \log(z)\), this proves that it's enough to have
 
-    $$ k \ge \frac{1}{2\epsilon} \left(1 + \log \left(\frac{1 - t_1^2}{t_1^2} \right) \right).$$
+    $$\frac{1}{2\epsilon} \left( 1 + \log\left( \frac{1}{t^2} -1 \right) \right) $$
 
-
-    *.. to be continued soon ..*
+    steps of power iteration to reach a relative error of $$\epsilon$$. QED.
 </details>
 
 We can use the result above to bound the relative error of a network with $$l$$ layers. 
