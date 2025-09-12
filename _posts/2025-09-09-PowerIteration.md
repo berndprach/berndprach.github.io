@@ -226,7 +226,7 @@ with probability of at least $$p$$.
     For this proof, 
     <a href="https://en.wikipedia.org/wiki/Without_loss_of_generality">WLOG</a>
     we will assume that the largest eigenvalue is equal to \(1\).
-    Suppose we are doing power iteration on a matrix \(M\) with initial vector \(b_0\). 
+    Suppose we are doing power iteration on a matrix \(M\) with initial vector \(b_0\), \(\|b_0\|_2=1\). 
     We will consider a basis of eigenvector \(e_1, \dots e_d\)  of \(M\) 
     (with corresponding eigenvalues \(\lambda_1, \dots, \lambda_d\))
     and define \(t_1, \dots t_d\) such that
@@ -237,18 +237,32 @@ with probability of at least $$p$$.
 
     $$ b_k = \sum_{i=1}^{d} t_i \lambda_i^k e_i.$$
 
-    Then $$\mu_k \ge 1 - \epsilon$$ only if
+    Then \(\mu_k \ge 1 - \epsilon\) only if
 
     $$ \sum_{i=1}^{d} t_i^2 \lambda_i^{2k+1} \ge \sum_{i=1}^{d} t_i^2 \lambda_i^{2k} $$
 
     or equivalently
 
     $$ \sum_{i=1}^{d} t_i^2 \lambda_i^{2k} (\lambda_i + \epsilon - 1) \ge 0. $$
-    
-    Remember we assumed WLOG that $$\lambda_1 = 1$$. With this, we have that:
-    $$ \begin{align}
 
+    As a lemma we will use the  
+    <a href="https://en.wikipedia.org/wiki/AM%E2%80%93GM_inequality">AM - GM inequality</a>
+    with \(n=2k+1\) and \(x_1 = \dots = x_{2k} = \frac{v}{2k} \) and \( x_{2k+1} = (1 - \epsilon - v) \)
+    which tells us that
+
+    $$ \lambda^{2k} (1 - \epsilon - \lambda) \le (2k)^{2k} \left( \frac{1-\epsilon}{2k+1} \right)^{2k+1} $$.
+    
+    Remember also that we assumed WLOG that \(\lambda_1 = 1\). 
+    Using this, as well as the fact that \(\|t\|_2=1\) we have that:
+
+    $$ \begin{align}
+    \sum_{i=1}^{d} & t_i^2 \lambda_i^{2k} (\lambda_i + \epsilon - 1) \\
+    &= t_1^2 \epsilon + \sum_{i=2}^{d} & t_i^2 \lambda_i^{2k} (\lambda_i + \epsilon - 1) \\
+    &\ge t_1^2 \epsilon + \sum_{i=2}^{d} & t_i^2 (2k)^{2k} \left( \frac{1-\epsilon}{2k+1} \right)^{2k+1} \\
+    &\ge t_1^2 \epsilon + (1 - t_1^2 \left(1 - \frac{1}{2k+1}\right)^{2k+1} \frac{1}{2k} \exp( - \epsilon (2k+1)\left( \frac{1-\epsilon}{2k+1} \right)^{2k+1} \\
     \end{align} $$
+
+
 
 
     *.. to be continued soon ..*
