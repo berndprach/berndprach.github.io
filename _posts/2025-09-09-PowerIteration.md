@@ -223,7 +223,8 @@ with probability of at least $$p$$.
 <details>
     <summary> Proof: </summary>
     
-    For this proof, [WLOG](https://en.wikipedia.org/wiki/Without_loss_of_generality) 
+    For this proof, 
+    <a href="https://en.wikipedia.org/wiki/Without_loss_of_generality">WLOG</a>
     we will assume that the largest eigenvalue is equal to \(1\).
     Suppose we are doing power iteration on a matrix \(M\) with initial vector \(b_0\). 
     We will consider a basis of eigenvector \(e_1, \dots e_d\)  of \(M\) 
@@ -244,7 +245,10 @@ with probability of at least $$p$$.
 
     $$ \sum_{i=1}^{d} t_i^2 \lambda_i^{2k} (\lambda_i + \epsilon - 1) \ge 0. $$
     
-    Remember we assumed WLOG that
+    Remember we assumed WLOG that $$\lambda_1 = 1$$. With this, we have that:
+    $$ \begin{align}
+
+    \end{align} $$
 
 
     *.. to be continued soon ..*
