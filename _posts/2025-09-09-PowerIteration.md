@@ -96,7 +96,7 @@ should hold *with high probability* for random initial vectors.
 <details>
     <summary> With a bit of math we arrive at the following result: </summary>
 
-In this setup, at iteration $k$ test \[k\] test \( k \) we have
+In this setup, at iteration \( k \) we have
 
 $$ b_k 
 = \frac{\left( 1,\ (1 - \delta)^k,\ \dots,\ (1 - \delta)^k) \right) ^\top}{\sqrt{1 + (d-1) (1 - \delta)^{2k}}} $$
@@ -108,7 +108,7 @@ $$ \mu_k
 = \frac{1 + (d-1) (1 - \delta)^{2k+1}}{1 + (d-1) (1 - \delta)^{2k}}
 = 1 - \delta \frac{(d-1) (1 - \delta)^{2k}}{1 + (d-1) (1 - \delta)^{2k}}.$$
 
-To ensure, for example, that $$\mu_k \ge 1 - \frac12 \delta$$, we require
+To ensure, for example, that \(\mu_k \ge 1 - \frac12 \delta\), we require
 
 $$ (d-1) (1 - \delta)^{2k} \le 1,$$
 
@@ -116,15 +116,15 @@ or equivalently,
 
 $$ \log(d-1) + 2k * \log(1 - \delta) \le 0,$$
 
-Using the approximation $$1 - \delta \sim \exp(-\delta)$$ for small $$\delta$$, we get the requirement that
+Using the approximation \(1 - \delta \sim \exp(-\delta)\) for small \(\delta\), we get the requirement that
 
 $$ k \ge \frac{1}{2\delta} \log(d-1).$$
 
-Similarly, for any $$0 < \theta < 1$$, in order to get $$\mu_k \ge 1 - \theta \delta$$, we require
+Similarly, for any \(0 < \theta < 1\), in order to get \(\mu_k \ge 1 - \theta \delta\), we require
 
 $$k \ge \frac{1}{2\delta} \log \left( (d-1) \frac{1 - \theta}{\theta} \right).$$
 
-Defining $$\epsilon = \frac{\epsilon}{\theta}$$, gives us the following result:
+Defining \(\epsilon = \frac{\epsilon}{\theta}\), gives us the following result:
 </details>
 
 For any $$\epsilon$$ and any $$\theta \in [0, 1]$$, 
@@ -217,11 +217,11 @@ into one that bounds the relative estimation error $$\epsilon$$ with high probab
 <details>
     <summary> Proof: </summary>
     
-    For this proof, WLOG we will assume that the largest eigenvalue is equal to $$1$$.
-    Suppose we are doing power iteration on a matrix $$M$$ with initial vector $$b_0$$. 
-    We will consider a basis of eigenvector $$e_1, \dots e_d$$  of $$M$$ 
-    (with corresponding eigenvalues $$\lambda_1, \dots, \lambda_d$$)
-    and define $$t_1, \dots t_d$$ such that
+    For this proof, WLOG we will assume that the largest eigenvalue is equal to \(1\).
+    Suppose we are doing power iteration on a matrix \(M\) with initial vector \(b_0\). 
+    We will consider a basis of eigenvector \(e_1, \dots e_d\)  of \(M\) 
+    (with corresponding eigenvalues \(\lambda_1, \dots, \lambda_d\))
+    and define \(t_1, \dots t_d\) such that
     
     $$ b_0 = \sum_{i=1}^{d} t_i e_i. $$
 </details>
