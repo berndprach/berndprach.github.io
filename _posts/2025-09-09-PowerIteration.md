@@ -223,13 +223,29 @@ with probability of at least $$p$$.
 <details>
     <summary> Proof: </summary>
     
-    For this proof, WLOG we will assume that the largest eigenvalue is equal to \(1\).
+    For this proof, [WLOG](https://en.wikipedia.org/wiki/Without_loss_of_generality) 
+    we will assume that the largest eigenvalue is equal to \(1\).
     Suppose we are doing power iteration on a matrix \(M\) with initial vector \(b_0\). 
     We will consider a basis of eigenvector \(e_1, \dots e_d\)  of \(M\) 
     (with corresponding eigenvalues \(\lambda_1, \dots, \lambda_d\))
     and define \(t_1, \dots t_d\) such that
     
     $$ b_0 = \sum_{i=1}^{d} t_i e_i. $$
+    
+    Then it follows that
+
+    $$ b_k = \sum_{i=1}^{d} t_i \lambda_i^k e_i.$$
+
+    Then $$\mu_k \ge 1 - \epsilon$$ only if
+
+    $$ \sum_{i=1}^{d} t_i^2 \lambda_i^{2k+1} \ge \sum_{i=1}^{d} t_i^2 \lambda_i^{2k} $$
+
+    or equivalently
+
+    $$ \sum_{i=1}^{d} t_i^2 \lambda_i^{2k} (\lambda_i + \epsilon - 1) \ge 0. $$
+    
+    Remember we assumed WLOG that
+
 
     *.. to be continued soon ..*
 </details>
