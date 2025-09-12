@@ -36,7 +36,7 @@ To guarantee a relative error of $$\le 10\%$$, we still need at least 1,000 step
 
 We can also explicitly construct weight matrices where power iteration underestimates 
 the Lipschitz constant for a long time.
-We show the estimate of the Lipschitz constant at every step in the plot below.
+See the plot below for the results of running power iteration with such *adversarial* weight matrices.
 
 <img src="/images/power_iteration/main_target_1percent.png" alt="Power Iteration Convergence" width="1000"/>
 
@@ -54,8 +54,8 @@ $$ b_k = \frac{A b_{k-1}}{\| A b_{k-1}\|_2}
 
 The sequence $$(\mu_k)$$ converges to the eigenvalue of $$A$$ with the largest magnitude.
 
-We can apply power iteration to $$A = W^\top W$$ in order to find the spectral norm of $$W$$,
-which is equal to the Lipschitz constant of the linear map $$x \mapsto Wx$$.
+We can apply power iteration to $$A = W^\top W$$ in order to find the spectral norm of a matrix $$W$$,
+The spectral norm is equal to the Lipschitz constant of the linear map $$x \mapsto Wx$$.
 
 
 ## 🐢 Why Convergence Can Be Slow
@@ -135,6 +135,8 @@ we get an estimate $$\mu_k \ge 1 - \epsilon$$ only when
 
 $$k \ge \frac{\theta}{2\epsilon} \log \left( (d-1) \frac{1 - \theta}{\theta} \right).$$
 
+So we need at least that many steps of power iteration to guarantee a relative error $$\le \epsilon$$.
+
 ## 📊 Practical Implications
 
 In the result above we can e.g. choose $$\theta=0.9$$.
@@ -205,7 +207,7 @@ For details see our [code](https://github.com/berndprach/power_iteration).
 Fortunately, not much. 
 In particular, if we assume that the initial vector $$b_0$$ for power iteration has
 magnitude $$t$$ in the direction of an eigenvector with maximal magnitude (and $$\|b_0\|_2 = 1$$),
-we can show that (if $$t \le 0.5$$) we need at most
+we can show that (if $$t^2 \le 0.5$$) we need at most
 
 $$\frac{1}{2\epsilon} \left( 1 + \log\left( \frac{1}{t^2} -1 \right) \right) $$
 
@@ -213,7 +215,7 @@ steps of power iteration to reach a relative error of $$\epsilon$$.
 In particular, we can convert any lower bound on $$t$$ that holds with high probability,
 into one that bounds the relative estimation error $$\epsilon$$ (after a fixed number of steps) 
 with high probability:
-For any $$T \le 0.5$$, if $$ t \ge T$$ with probability $$p$$, after $$k$$ steps of power iteration the relative
+For any $$T^2 \le 0.5$$, if $$ t \ge T$$ with probability $$p$$, after $$k$$ steps of power iteration the relative
 error will be 
 
 $$\le \frac{1}{2k} \left( 1 + \log\left( \frac{1}{T^2} - 1 \right) \right)$$
