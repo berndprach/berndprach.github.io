@@ -6,7 +6,7 @@ excerpt: '
 	Power iteration is a widely used algorithm for constructing 1-Lipschitz layers.
 	In this blog post we explore how many steps are required to obtain reliable guarantees. 
 	The takeaway? It’s far more than most papers assume.
-	<img src="/images/power_iteration/main_target_1percent.png" alt="Power Iteration Convergence" width="1000"/>'
+	<img src="/images/power_iteration/convergence_time_1percent.png" alt="Power Iteration Convergence" width="1000"/>'
 tags:
   - 1-Lipschitz
   - Power Iteration
@@ -38,7 +38,7 @@ We can also explicitly construct weight matrices where power iteration underesti
 the Lipschitz constant for a long time.
 See the plot below for the results of running power iteration with such *adversarial* weight matrices.
 
-<img src="/images/power_iteration/main_target_1percent.png" alt="Power Iteration Convergence" width="1000"/>
+<img src="/images/power_iteration/convergence_time_1percent.png" alt="Power Iteration Convergence" width="1000"/>
 
 Let’s now unpack the details behind these results.
 
@@ -194,12 +194,12 @@ to reduce the relative error below $$10\%$$.
 And indeed, in order to get an estimate within $$10\%$$ of the true Lipschitz constant, 
 in our experiments 1,000 steps are needed. 
 
-<img src="/images/power_iteration/main_target_10percent.png" alt="Power Iteration Convergence" width="1000"/>
+<img src="/images/power_iteration/convergence_time_10percent.png" alt="Power Iteration Convergence" width="1000"/>
 
 In the second experiment, we set $$\delta$$ with relative error of $$1\%$$ in mind.
 In this case we require more than 10,000 steps of power iteration to get a relative error $$\le1\%$$.
 
-<img src="/images/power_iteration/main_target_1percent.png" alt="Power Iteration Convergence" width="1000"/>
+<img src="/images/power_iteration/convergence_time_1percent.png" alt="Power Iteration Convergence" width="1000"/>
 
 For details see our [code](https://github.com/berndprach/power_iteration).
 
