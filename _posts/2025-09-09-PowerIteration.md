@@ -257,9 +257,10 @@ with probability of at least $$p$$.
 
     $$ \begin{align}
     \sum_{i=1}^{d} & t_i^2 \lambda_i^{2k} (\lambda_i + \epsilon - 1) \\
-    &= t_1^2 \epsilon + \sum_{i=2}^{d} & t_i^2 \lambda_i^{2k} (\lambda_i + \epsilon - 1) \\
-    &\ge t_1^2 \epsilon + \sum_{i=2}^{d} & t_i^2 (2k)^{2k} \left( \frac{1-\epsilon}{2k+1} \right)^{2k+1} \\
-    &\ge t_1^2 \epsilon + (1 - t_1^2 \left(1 - \frac{1}{2k+1}\right)^{2k+1} \frac{1}{2k} \exp( - \epsilon (2k+1)\left( \frac{1-\epsilon}{2k+1} \right)^{2k+1} \\
+    &= t_1^2 \epsilon + \sum_{i=2}^{d} t_i^2 \lambda_i^{2k} (\lambda_i + \epsilon - 1) \\
+    &\ge t_1^2 \epsilon + \sum_{i=2}^{d} t_i^2 (2k)^{2k} \left( \frac{1-\epsilon}{2k+1} \right)^{2k+1} \\
+    &\ge t_1^2 \epsilon + \left(1 - t_1^2\right) \left(1 - \frac{1}{2k+1}\right)^{2k+1} \frac{1}{2k} \exp( - \epsilon (2k+1) \\
+    &\ge t_1^2 \epsilon + \left(1 - t_1^2\right) \left(1 - \frac{1}{2k+1}\right)^{2k+1} \frac{1}{2k} \exp( - \epsilon (2k+1) \\
     \end{align} $$
 
 
