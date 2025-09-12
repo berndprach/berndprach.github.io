@@ -247,7 +247,7 @@ with probability of at least $$p$$.
 
     As a lemma we will use the  
     <a href="https://en.wikipedia.org/wiki/AM%E2%80%93GM_inequality">AM - GM inequality</a>
-    with \(n=2k+1\) and \(x_1 = \dots = x_{2k} = \frac{v}{2k} \) and \( x_{2k+1} = (1 - \epsilon - v) \)
+    with \(n=2k+1\) and \(x_1 = \dots = x_{2k} = \frac{\lambda}{2k} \) and \( x_{2k+1} = (1 - \epsilon - \lambda) \)
     which tells us that
 
     $$ \lambda^{2k} (1 - \epsilon - \lambda) \le (2k)^{2k} \left( \frac{1-\epsilon}{2k+1} \right)^{2k+1} $$.
@@ -259,11 +259,21 @@ with probability of at least $$p$$.
     \sum_{i=1}^{d} & t_i^2 \lambda_i^{2k} (\lambda_i + \epsilon - 1) \\
     &= t_1^2 \epsilon + \sum_{i=2}^{d} t_i^2 \lambda_i^{2k} (\lambda_i + \epsilon - 1) \\
     &\ge t_1^2 \epsilon + \sum_{i=2}^{d} t_i^2 (2k)^{2k} \left( \frac{1-\epsilon}{2k+1} \right)^{2k+1} \\
-    &\ge t_1^2 \epsilon + \left(1 - t_1^2\right) \left(1 - \frac{1}{2k+1}\right)^{2k+1} \frac{1}{2k} \exp( - \epsilon (2k+1) \\
-    &\ge t_1^2 \epsilon + \left(1 - t_1^2\right) \left(1 - \frac{1}{2k+1}\right)^{2k+1} \frac{1}{2k} \exp( - \epsilon (2k+1) \\
+    &\ge t_1^2 \epsilon + \left(1 - t_1^2\right) \left(1 - \frac{1}{2k+1}\right)^{2k+1} \frac{1}{2k} \exp( - \epsilon (2k+1)) \\
+    &\ge t_1^2 \epsilon + \left(1 - t_1^2\right) e \frac{1}{2k} \exp( - 2k \epsilon) \\
+    &\ge t_1^2 \epsilon * (1 + \frac{1 - t_1^2}{t_1^2} e \frac{1}{2k \epsilon} \exp( - 2k \epsilon) \\
     \end{align} $$
+    
+    This quantity is \(\ge0\) if 
 
+    $$ k \ge \frac{1}{2\epsilon} W \left(\frac{1 - t_1^2}{t_1^2} e \right),$$
 
+    for \(W\) the
+    <a href="ttps://en.wikipedia.org/wiki/Lambert_W_function">Lambert W function</a>.
+
+    In particular, since \(W(z)\) \le \log(z)\), it's enough to have
+
+    $$ k \ge \frac{1}{2\epsilon} \left(1 + \log \left(\frac{1 - t_1^2}{t_1^2} \right) \right).$$
 
 
     *.. to be continued soon ..*
