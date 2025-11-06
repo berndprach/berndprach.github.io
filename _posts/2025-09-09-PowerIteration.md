@@ -74,7 +74,7 @@ until convergence to the correct value.
 Unfortunately, for trained Lipschitz networks we believe there is a high chance for 
 worst-case scenarios to occur, since the networks are optimized "against" power iteration.
 As a result, we might underestimate the Lipschitz constant of our networks, 
-leading the false guarantees of robustness.
+leading to false guarantees of robustness.
 
 However, not all hope is lost. For Lipschitz networks, we do not actually need 
 the power method to converge exactly to the true Lipschitz constant. 
