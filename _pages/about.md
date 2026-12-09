@@ -7,11 +7,13 @@ redirect_from:
   - /about.html
 ---
 
-I am a PhD graduate from the [Institute of Science and Technology Austria](https://www.ist.ac.at/home) (ISTA),
-supervised by [Christoph Lampert](https://cvml.ista.ac.at/).
+I am an AI Engineer at Helvetia.
+
+I received my PhD from the [Institute of Science and Technology Austria](https://www.ist.ac.at/home) (ISTA)
+under the supervision of [Christoph Lampert](https://cvml.ista.ac.at/). 
+My research focused on certifiably robust machine learning models and improving [1-Lipschitz networks](https://research-explorer.ista.ac.at/download/19759/19829/ThesisFinal.pdf).
 
 I am interested in Robust Computer Vision, Software Engineering and Trustworthy AI.
-I'm currently working on certifiably robust models, and try to improve various aspects of 1-Lipschitz networks.
 
 Find me on 
 [GitHub](https://github.com/berndprach),
@@ -22,7 +24,7 @@ Find me on
 
 
 # News:
-I defended my PhD Thesis on March 31, 2025.
+I defended my PhD thesis on March 31, 2025.
 
 
 <img src="/images/defended.jpg" alt="Defended." width="200"/>
