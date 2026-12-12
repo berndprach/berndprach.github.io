@@ -2,7 +2,11 @@
 title: "Almost-Orthogonal Layers for Efficient General-Purpose Lipschitz Networks"
 collection: publications
 permalink: /publication/AlmostOrthgonalLipschitz
-excerpt: 'We introduce an efficient rescaling-based layer that allows us to train state-of-the-art certifiably robust image classifiers.'
+excerpt: '
+    We introduce an efficient rescaling-based layer that allows us to train state-of-the-art 
+    certifiably robust image classifiers.
+    <img src="/images/AOL_Poster.png" alt="AOL Poster" height="100"/>
+'
 date: 2022-08-05
 venue: 'ECCV'
 paperurl: 'https://arxiv.org/pdf/2208.03160'

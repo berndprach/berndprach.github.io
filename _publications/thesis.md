@@ -4,7 +4,7 @@ collection: publications
 permalink: /publication/thesis
 excerpt: '
     PhD thesis on certifiably robust image classification using 1-Lipschitz neural networks.
-	<img src="/images/Thesis.jpg" alt="Thesis" width="1000"/>
+	<img src="/images/Thesis.jpg" alt="Thesis" height="100"/>
 '
 date: 2025-05-30
 venue: 'Institute of Science and Technology Austria (ISTA)'

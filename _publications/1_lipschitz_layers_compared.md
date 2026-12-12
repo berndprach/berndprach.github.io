@@ -2,8 +2,11 @@
 title: "1-Lipschitz Layers Compared: Memory, Speed and Certifiable Robustness"
 collection: publications
 permalink: /publication/1LipschitzLayersCompared
-excerpt: 'A large scale comparison of methods of creating 1-Lipschitz convolutions, considering both 
-theoretical properties as well as experimental results.'
+excerpt: '
+    A large scale comparison of methods of creating 1-Lipschitz convolutions, considering both 
+    theoretical properties as well as experimental results. 
+    <img src="/images/star_plot_line.png" alt="Radar plot of results" height="100"/>
+'
 date: 2024-06-20
 venue: 'CVPR'
 paperurl: 'https://arxiv.org/pdf/2311.16833'
