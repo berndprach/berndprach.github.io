@@ -24,7 +24,7 @@ Find me on
 
 
 # News:
-I defended my PhD thesis on March 31, 2025.
+I defended my [PhD thesis](https://berndprach.github.io/publication/thesis) on March 31, 2025.
 
 
 <img src="/images/defended.jpg" alt="Defended." width="200"/>
