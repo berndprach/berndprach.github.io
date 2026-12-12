@@ -4,8 +4,8 @@ collection: publications
 permalink: /publication/1LipschitzLayersCompared
 excerpt: '
     A large scale comparison of methods of creating 1-Lipschitz convolutions, considering both 
-    theoretical properties as well as experimental results. 
-    <img src="/images/star_plot_line.png" alt="Radar plot of results" height="100"/>
+    theoretical properties as well as experimental results.<br>
+    <img src="/images/star_plot_line.png" alt="Radar plot of results" style="height:100px;width:auto;"/>
 '
 date: 2024-06-20
 venue: 'CVPR'

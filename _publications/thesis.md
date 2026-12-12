@@ -3,7 +3,7 @@ title: "Robust Image Classification with 1-Lipschitz Networks"
 collection: publications
 permalink: /publication/thesis
 excerpt: '
-    PhD thesis on certifiably robust image classification using 1-Lipschitz neural networks.
+    PhD thesis on certifiably robust image classification using 1-Lipschitz neural networks.<br>
 	<img src="/images/Thesis.jpg" alt="Thesis" style="height:100px;width:auto;"/>
 '
 date: 2025-05-30

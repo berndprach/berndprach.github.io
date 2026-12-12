@@ -4,8 +4,8 @@ collection: publications
 permalink: /publication/AlmostOrthgonalLipschitz
 excerpt: '
     We introduce an efficient rescaling-based layer that allows us to train state-of-the-art 
-    certifiably robust image classifiers.
-    <img src="/images/AOL_Poster.png" alt="AOL Poster" height="100"/>
+    certifiably robust image classifiers.<br>
+    <img src="/images/AOL_Poster.png" alt="AOL Poster" style="height:100px;width:auto;"/>
 '
 date: 2022-08-05
 venue: 'ECCV'

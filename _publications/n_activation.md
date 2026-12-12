@@ -4,8 +4,8 @@ collection: publications
 permalink: /publication/NActivation
 excerpt: '
     We show a shortcoming with currently popular activation functions in 1-Lipschitz networks and propose an 
-    activation function that provably overcomes this limitation.
-    <img src="/images/n_activation.png" alt="N Activation" height="100"/>
+    activation function that provably overcomes this limitation.<br>
+    <img src="/images/n_activation.png" alt="N Activation" style="height:100px;width:auto;"/>
 '
 date: 2023-11-10
 venue: 'arXiv'
